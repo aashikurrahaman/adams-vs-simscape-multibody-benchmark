@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12">
+<title>Ball height against time in both programs, compared with the hand calculation</title>
+<rect width="960" height="450" fill="#ffffff"/>
+<text x="64.0" y="30.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">Free fall and projectile: both programs follow the textbook curve</text>
+<text x="64.0" y="52.0" font-size="13" fill="#666666" text-anchor="start">Height of the ball's centre, read back off our report's charts (dots, every 0.04 s), and the hand calculation (line).</text>
+<path d="M64.0,80.0 L88.0,80.0" fill="none" stroke="#191919" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="96.0" y="84.0" font-size="12" fill="#191919" text-anchor="start">Hand calculation</text>
+<circle cx="243.2" cy="80.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View</title></circle>
+<text x="255.2" y="84.0" font-size="12" fill="#191919" text-anchor="start">Adams View</text>
+<circle cx="359.2" cy="80.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody</title></circle>
+<text x="371.2" y="84.0" font-size="12" fill="#191919" text-anchor="start">Simscape Multibody</text>
+<path d="M526.8,80.0 L550.8,80.0" fill="none" stroke="#666666" stroke-width="2" stroke-dasharray="1.5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="558.8" y="84.0" font-size="12" fill="#191919" text-anchor="start">What a bounce with e = 0.5 would look like</text>
+<text x="72.0" y="110.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">1  Ball dropped onto the plate</text>
+<text x="538.0" y="110.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">2  Ball launched at 5 m/s, 60° above horizontal</text>
+<line x1="72" y1="390.0" x2="474.0" y2="390.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="64.0" y="394.0" font-size="11" fill="#666666" text-anchor="end">0.0</text>
+<line x1="72" y1="345.3" x2="474.0" y2="345.3" stroke="#e7e7e7" stroke-width="1"/>
+<text x="64.0" y="349.3" font-size="11" fill="#666666" text-anchor="end">0.2</text>
+<line x1="72" y1="300.7" x2="474.0" y2="300.7" stroke="#e7e7e7" stroke-width="1"/>
+<text x="64.0" y="304.7" font-size="11" fill="#666666" text-anchor="end">0.4</text>
+<line x1="72" y1="256.0" x2="474.0" y2="256.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="64.0" y="260.0" font-size="11" fill="#666666" text-anchor="end">0.6</text>
+<line x1="72" y1="211.3" x2="474.0" y2="211.3" stroke="#e7e7e7" stroke-width="1"/>
+<text x="64.0" y="215.3" font-size="11" fill="#666666" text-anchor="end">0.8</text>
+<line x1="72" y1="166.7" x2="474.0" y2="166.7" stroke="#e7e7e7" stroke-width="1"/>
+<text x="64.0" y="170.7" font-size="11" fill="#666666" text-anchor="end">1.0</text>
+<line x1="72" y1="122.0" x2="474.0" y2="122.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="64.0" y="126.0" font-size="11" fill="#666666" text-anchor="end">1.2</text>
+<line x1="72" y1="390" x2="474.0" y2="390" stroke="#c2c2c2" stroke-width="1"/>
+<line x1="72.0" y1="390" x2="72.0" y2="395" stroke="#c2c2c2" stroke-width="1"/>
+<text x="72.0" y="409.0" font-size="11" fill="#666666" text-anchor="middle">0.0</text>
+<line x1="129.4" y1="390" x2="129.4" y2="395" stroke="#c2c2c2" stroke-width="1"/>
+<text x="129.4" y="409.0" font-size="11" fill="#666666" text-anchor="middle">0.2</text>
+<line x1="186.9" y1="390" x2="186.9" y2="395" stroke="#c2c2c2" stroke-width="1"/>
+<text x="186.9" y="409.0" font-size="11" fill="#666666" text-anchor="middle">0.4</text>
+<line x1="244.3" y1="390" x2="244.3" y2="395" stroke="#c2c2c2" stroke-width="1"/>
+<text x="244.3" y="409.0" font-size="11" fill="#666666" text-anchor="middle">0.6</text>
+<line x1="301.7" y1="390" x2="301.7" y2="395" stroke="#c2c2c2" stroke-width="1"/>
+<text x="301.7" y="409.0" font-size="11" fill="#666666" text-anchor="middle">0.8</text>
+<line x1="359.1" y1="390" x2="359.1" y2="395" stroke="#c2c2c2" stroke-width="1"/>
+<text x="359.1" y="409.0" font-size="11" fill="#666666" text-anchor="middle">1.0</text>
+<line x1="416.6" y1="390" x2="416.6" y2="395" stroke="#c2c2c2" stroke-width="1"/>
+<text x="416.6" y="409.0" font-size="11" fill="#666666" text-anchor="middle">1.2</text>
+<line x1="474.0" y1="390" x2="474.0" y2="395" stroke="#c2c2c2" stroke-width="1"/>
+<text x="474.0" y="409.0" font-size="11" fill="#666666" text-anchor="middle">1.4</text>
+<text x="273.0" y="430.0" font-size="12" fill="#666666" text-anchor="middle">time (s)</text>
+<text x="26.0" y="256.0" font-size="12" fill="#666666" text-anchor="middle" transform="rotate(-90 26.0 256.0)">height of ball centre (m)</text>
+<line x1="538.0" y1="390.0" x2="940.0" y2="390.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="530.0" y="394.0" font-size="11" fill="#666666" text-anchor="end">0.0</text>
+<line x1="538.0" y1="345.3" x2="940.0" y2="345.3" stroke="#e7e7e7" stroke-width="1"/>
+<text x="530.0" y="349.3" font-size="11" fill="#666666" text-anchor="end">0.2</text>
+<line x1="538.0" y1="300.7" x2="940.0" y2="300.7" stroke="#e7e7e7" stroke-width="1"/>
+<text x="530.0" y="304.7" font-size="11" fill="#666666" text-anchor="end">0.4</text>
+<line x1="538.0" y1="256.0" x2="940.0" y2="256.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="530.0" y="260.0" font-size="11" fill="#666666" text-anchor="end">0.6</text>
+<line x1="538.0" y1="211.3" x2="940.0" y2="211.3" stroke="#e7e7e7" stroke-width="1"/>
+<text x="530.0" y="215.3" font-size="11" fill="#666666" text-anchor="end">0.8</text>
+<line x1="538.0" y1="166.7" x2="940.0" y2="166.7" stroke="#e7e7e7" stroke-width="1"/>
+<text x="530.0" y="170.7" font-size="11" fill="#666666" text-anchor="end">1.0</text>
+<line x1="538.0" y1="122.0" x2="940.0" y2="122.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="530.0" y="126.0" font-size="11" fill="#666666" text-anchor="end">1.2</text>
+<line x1="538.0" y1="390" x2="940.0" y2="390" stroke="#c2c2c2" stroke-width="1"/>
+<line x1="538.0" y1="390" x2="538.0" y2="395" stroke="#c2c2c2" stroke-width="1"/>
+<text x="538.0" y="409.0" font-size="11" fill="#666666" text-anchor="middle">0.0</text>
+<line x1="605.0" y1="390" x2="605.0" y2="395" stroke="#c2c2c2" stroke-width="1"/>
+<text x="605.0" y="409.0" font-size="11" fill="#666666" text-anchor="middle">0.2</text>
+<line x1="672.0" y1="390" x2="672.0" y2="395" stroke="#c2c2c2" stroke-width="1"/>
+<text x="672.0" y="409.0" font-size="11" fill="#666666" text-anchor="middle">0.4</text>
+<line x1="739.0" y1="390" x2="739.0" y2="395" stroke="#c2c2c2" stroke-width="1"/>
+<text x="739.0" y="409.0" font-size="11" fill="#666666" text-anchor="middle">0.6</text>
+<line x1="806.0" y1="390" x2="806.0" y2="395" stroke="#c2c2c2" stroke-width="1"/>
+<text x="806.0" y="409.0" font-size="11" fill="#666666" text-anchor="middle">0.8</text>
+<line x1="873.0" y1="390" x2="873.0" y2="395" stroke="#c2c2c2" stroke-width="1"/>
+<text x="873.0" y="409.0" font-size="11" fill="#666666" text-anchor="middle">1.0</text>
+<line x1="940.0" y1="390" x2="940.0" y2="395" stroke="#c2c2c2" stroke-width="1"/>
+<text x="940.0" y="409.0" font-size="11" fill="#666666" text-anchor="middle">1.2</text>
+<text x="739.0" y="430.0" font-size="12" fill="#666666" text-anchor="middle">time (s)</text>
+<path d="M72.0,166.7 L74.1,166.7 L76.1,166.9 L78.2,167.2 L80.2,167.6 L82.3,168.1 L84.3,168.7 L86.4,169.4 L88.4,170.2 L90.5,171.2 L92.5,172.3 L94.6,173.4 L96.6,174.7 L98.7,176.1 L100.7,177.6 L102.8,179.2 L104.8,181.0 L106.9,182.8 L108.9,184.8 L111.0,186.8 L113.0,189.0 L115.1,191.3 L117.1,193.7 L119.2,196.2 L121.2,198.9 L123.3,201.6 L125.3,204.4 L127.4,207.4 L129.4,210.5 L131.5,213.7 L133.5,217.0 L135.6,220.4 L137.6,223.9 L139.7,227.5 L141.7,231.3 L143.8,235.1 L145.8,239.1 L147.9,243.2 L149.9,247.4 L152.0,251.7 L154.0,256.1 L156.1,260.6 L158.1,265.3 L160.2,270.0 L162.2,274.9 L164.3,279.8 L166.3,284.9 L168.4,290.1 L170.4,295.4 L172.5,300.9 L174.5,306.4 L176.6,312.0 L178.7,317.8 L180.7,323.7 L182.8,329.6 L184.8,335.7 L186.9,341.9 L188.9,348.3 L191.0,354.7 L193.0,361.2 L195.1,367.9" fill="none" stroke="#191919" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72.0,166.7 L74.0,166.7 L76.0,166.9 L78.0,167.1 L79.9,167.5 L81.9,168.0 L83.9,168.6 L85.9,169.2 L87.9,170.0 L89.9,170.9 L91.9,171.9 L93.8,173.0 L95.8,174.2 L97.8,175.5 L99.8,176.9 L101.8,178.5 L103.8,180.1 L105.8,181.8 L107.7,183.6 L109.7,185.6 L111.7,187.6 L113.7,189.8 L115.7,192.0 L117.7,194.4 L119.7,196.8 L121.6,199.4 L123.6,202.1 L125.6,204.9 L127.6,207.7 L129.6,210.7 L131.6,213.8 L133.6,217.0 L135.5,220.3 L137.5,223.7 L139.5,227.2 L141.5,230.8 L143.5,234.6 L145.5,238.4 L147.5,242.3 L149.4,246.4 L151.4,250.5 L153.4,254.7 L155.4,259.1 L157.4,263.5 L159.4,268.1 L161.4,272.8 L163.3,277.5 L165.3,282.4 L167.3,287.4 L169.3,292.5 L171.3,297.6 L173.3,302.9 L175.3,308.3 L177.2,313.8 L179.2,319.4 L181.2,325.1 L183.2,331.0 L185.2,336.9 L187.2,342.9 L189.2,349.0 L191.1,355.3" fill="none" stroke="#191919" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M195.1,368.0 L198.1,363.1 L201.2,358.4 L204.3,354.0 L207.4,349.9 L210.4,346.0 L213.5,342.3 L216.6,338.9 L219.7,335.8 L222.7,332.9 L225.8,330.3 L228.9,327.9 L232.0,325.7 L235.1,323.8 L238.1,322.2 L241.2,320.8 L244.3,319.7 L247.4,318.8 L250.4,318.2 L253.5,317.8 L256.6,317.7 L259.7,317.8 L262.7,318.2 L265.8,318.8 L268.9,319.7 L272.0,320.8 L275.0,322.2 L278.1,323.8 L281.2,325.7 L284.3,327.9 L287.4,330.3 L290.4,332.9 L293.5,335.8 L296.6,338.9 L299.7,342.3 L302.7,346.0 L305.8,349.9 L308.9,354.0 L312.0,358.4 L315.0,363.1 L318.1,368.0 L318.1,368.0 L319.7,366.8 L321.2,365.6 L322.7,364.5 L324.3,363.5 L325.8,362.5 L327.3,361.6 L328.9,360.7 L330.4,359.9 L332.0,359.2 L333.5,358.5 L335.0,358.0 L336.6,357.4 L338.1,356.9 L339.7,356.5 L341.2,356.2 L342.7,355.9 L344.3,355.7 L345.8,355.5 L347.3,355.4 L348.9,355.4 L350.4,355.4 L352.0,355.5 L353.5,355.7 L355.0,355.9 L356.6,356.2 L358.1,356.5" fill="none" stroke="#666666" stroke-width="2" stroke-dasharray="1.5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="72.0" cy="166.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 1.000 m at 0.00 s</title></circle>
+<circle cx="83.5" cy="168.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.993 m at 0.04 s</title></circle>
+<circle cx="95.0" cy="173.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.970 m at 0.08 s</title></circle>
+<circle cx="106.5" cy="182.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.930 m at 0.12 s</title></circle>
+<circle cx="117.9" cy="194.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.876 m at 0.16 s</title></circle>
+<circle cx="129.4" cy="208.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.811 m at 0.20 s</title></circle>
+<circle cx="140.9" cy="227.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.727 m at 0.24 s</title></circle>
+<circle cx="152.4" cy="249.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.629 m at 0.28 s</title></circle>
+<circle cx="163.9" cy="276.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.509 m at 0.32 s</title></circle>
+<circle cx="175.4" cy="306.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.374 m at 0.36 s</title></circle>
+<circle cx="186.9" cy="347.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.189 m at 0.40 s</title></circle>
+<circle cx="198.3" cy="368.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.094 m at 0.44 s</title></circle>
+<circle cx="209.8" cy="368.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.097 m at 0.48 s</title></circle>
+<circle cx="221.3" cy="368.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.099 m at 0.52 s</title></circle>
+<circle cx="232.8" cy="368.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.099 m at 0.56 s</title></circle>
+<circle cx="244.3" cy="368.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.099 m at 0.60 s</title></circle>
+<circle cx="255.8" cy="368.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.099 m at 0.64 s</title></circle>
+<circle cx="267.3" cy="368.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.099 m at 0.68 s</title></circle>
+<circle cx="278.7" cy="368.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.099 m at 0.72 s</title></circle>
+<circle cx="347.7" cy="368.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.099 m at 0.96 s</title></circle>
+<circle cx="359.1" cy="368.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.099 m at 1.00 s</title></circle>
+<circle cx="77.7" cy="168.1" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.994 m at 0.02 s</title></circle>
+<circle cx="89.2" cy="172.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.974 m at 0.06 s</title></circle>
+<circle cx="100.7" cy="178.7" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.946 m at 0.10 s</title></circle>
+<circle cx="112.2" cy="188.8" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.901 m at 0.14 s</title></circle>
+<circle cx="123.7" cy="202.3" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.840 m at 0.18 s</title></circle>
+<circle cx="135.2" cy="221.6" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.754 m at 0.22 s</title></circle>
+<circle cx="146.7" cy="242.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.663 m at 0.26 s</title></circle>
+<circle cx="158.1" cy="265.6" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.557 m at 0.30 s</title></circle>
+<circle cx="169.6" cy="295.1" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.425 m at 0.34 s</title></circle>
+<circle cx="181.1" cy="324.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.291 m at 0.38 s</title></circle>
+<circle cx="204.1" cy="355.1" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.156 m at 0.46 s</title></circle>
+<circle cx="215.6" cy="354.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.161 m at 0.50 s</title></circle>
+<circle cx="227.1" cy="355.8" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.153 m at 0.54 s</title></circle>
+<circle cx="238.5" cy="356.2" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.151 m at 0.58 s</title></circle>
+<circle cx="250.0" cy="356.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.148 m at 0.62 s</title></circle>
+<circle cx="261.5" cy="356.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.148 m at 0.66 s</title></circle>
+<circle cx="273.0" cy="356.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.148 m at 0.70 s</title></circle>
+<circle cx="284.5" cy="356.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.148 m at 0.74 s</title></circle>
+<circle cx="296.0" cy="356.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.148 m at 0.78 s</title></circle>
+<circle cx="307.5" cy="356.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.148 m at 0.82 s</title></circle>
+<circle cx="318.9" cy="356.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.148 m at 0.86 s</title></circle>
+<circle cx="330.4" cy="356.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.148 m at 0.90 s</title></circle>
+<circle cx="341.9" cy="356.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.148 m at 0.94 s</title></circle>
+<circle cx="353.4" cy="356.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.148 m at 0.98 s</title></circle>
+<text x="367.8" y="354.7" font-size="11" fill="#191919" text-anchor="start">Simscape: 0.15 m</text>
+<text x="367.8" y="381.0" font-size="11" fill="#191919" text-anchor="start">Adams: 0.10 m</text>
+<text x="261.5" y="307.7" font-size="11" fill="#191919" text-anchor="start">no bounce in either program</text>
+<path d="M538.0,357.3 L541.7,346.8 L545.4,336.5 L549.1,326.5 L552.8,316.7 L556.5,307.3 L560.2,298.1 L563.9,289.1 L567.6,280.5 L571.3,272.1 L575.0,263.9 L578.7,256.0 L582.4,248.4 L586.1,241.1 L589.8,234.0 L593.5,227.2 L597.1,220.7 L600.8,214.4 L604.5,208.4 L608.2,202.7 L611.9,197.2 L615.6,192.0 L619.3,187.1 L623.0,182.4 L626.7,178.0 L630.4,173.9 L634.1,170.0 L637.8,166.4 L641.5,163.1 L645.2,160.0 L648.9,157.2 L652.6,154.7 L656.3,152.4 L660.0,150.4 L663.7,148.7 L667.4,147.2 L671.1,146.0 L674.8,145.1 L678.5,144.4 L682.2,144.0 L685.9,143.9 L689.6,144.0 L693.3,144.4 L697.0,145.1 L700.7,146.0 L704.4,147.2 L708.0,148.7 L711.7,150.4 L715.4,152.4 L719.1,154.7 L722.8,157.2 L726.5,160.0 L730.2,163.1 L733.9,166.4 L737.6,170.0 L741.3,173.9 L745.0,178.0 L748.7,182.4 L752.4,187.1 L756.1,192.0 L759.8,197.2 L763.5,202.7 L767.2,208.4 L770.9,214.4 L774.6,220.7 L778.3,227.2 L782.0,234.0 L785.7,241.1 L789.4,248.4 L793.1,256.0 L796.8,263.9 L800.5,272.1 L804.2,280.5 L807.9,289.1 L811.6,298.1 L815.3,307.3 L819.0,316.7 L822.6,326.5 L826.3,336.5 L830.0,346.8 L833.7,357.3" fill="none" stroke="#191919" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="551.4" cy="321.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.307 m at 0.04 s</title></circle>
+<circle cx="564.8" cy="288.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.456 m at 0.08 s</title></circle>
+<circle cx="578.2" cy="257.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.592 m at 0.12 s</title></circle>
+<circle cx="591.6" cy="230.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.712 m at 0.16 s</title></circle>
+<circle cx="605.0" cy="207.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.817 m at 0.20 s</title></circle>
+<circle cx="618.4" cy="187.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.905 m at 0.24 s</title></circle>
+<circle cx="631.8" cy="171.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.977 m at 0.28 s</title></circle>
+<circle cx="645.2" cy="159.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 1.034 m at 0.32 s</title></circle>
+<circle cx="658.6" cy="150.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 1.072 m at 0.36 s</title></circle>
+<circle cx="672.0" cy="145.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 1.097 m at 0.40 s</title></circle>
+<circle cx="685.4" cy="143.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 1.103 m at 0.44 s</title></circle>
+<circle cx="698.8" cy="145.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 1.097 m at 0.48 s</title></circle>
+<circle cx="712.2" cy="149.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 1.075 m at 0.52 s</title></circle>
+<circle cx="725.6" cy="158.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 1.037 m at 0.56 s</title></circle>
+<circle cx="739.0" cy="171.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.980 m at 0.60 s</title></circle>
+<circle cx="752.4" cy="186.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.910 m at 0.64 s</title></circle>
+<circle cx="765.8" cy="204.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.831 m at 0.68 s</title></circle>
+<circle cx="779.2" cy="227.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.727 m at 0.72 s</title></circle>
+<circle cx="792.6" cy="254.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.606 m at 0.76 s</title></circle>
+<circle cx="806.0" cy="283.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.476 m at 0.80 s</title></circle>
+<circle cx="819.4" cy="316.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.328 m at 0.84 s</title></circle>
+<circle cx="832.8" cy="352.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.168 m at 0.88 s</title></circle>
+<circle cx="846.2" cy="358.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.141 m at 0.92 s</title></circle>
+<circle cx="859.6" cy="357.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.144 m at 0.96 s</title></circle>
+<circle cx="873.0" cy="357.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.144 m at 1.00 s</title></circle>
+<circle cx="886.4" cy="357.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.144 m at 1.04 s</title></circle>
+<circle cx="899.8" cy="357.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.144 m at 1.08 s</title></circle>
+<circle cx="913.2" cy="357.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.144 m at 1.12 s</title></circle>
+<circle cx="926.6" cy="357.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.144 m at 1.16 s</title></circle>
+<circle cx="940.0" cy="357.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Adams View: 0.144 m at 1.20 s</title></circle>
+<circle cx="544.7" cy="338.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.229 m at 0.02 s</title></circle>
+<circle cx="558.1" cy="302.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.394 m at 0.06 s</title></circle>
+<circle cx="571.5" cy="270.1" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.537 m at 0.10 s</title></circle>
+<circle cx="584.9" cy="243.6" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.655 m at 0.14 s</title></circle>
+<circle cx="598.3" cy="217.6" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.772 m at 0.18 s</title></circle>
+<circle cx="611.7" cy="196.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.865 m at 0.22 s</title></circle>
+<circle cx="625.1" cy="180.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.938 m at 0.26 s</title></circle>
+<circle cx="638.5" cy="165.6" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 1.005 m at 0.30 s</title></circle>
+<circle cx="651.9" cy="154.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 1.052 m at 0.34 s</title></circle>
+<circle cx="665.3" cy="148.1" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 1.083 m at 0.38 s</title></circle>
+<circle cx="678.7" cy="144.3" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 1.100 m at 0.42 s</title></circle>
+<circle cx="692.1" cy="144.3" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 1.100 m at 0.46 s</title></circle>
+<circle cx="705.5" cy="147.6" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 1.085 m at 0.50 s</title></circle>
+<circle cx="718.9" cy="154.7" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 1.054 m at 0.54 s</title></circle>
+<circle cx="732.3" cy="165.6" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 1.005 m at 0.58 s</title></circle>
+<circle cx="745.7" cy="179.2" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.944 m at 0.62 s</title></circle>
+<circle cx="759.1" cy="196.6" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.866 m at 0.66 s</title></circle>
+<circle cx="772.5" cy="218.1" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.770 m at 0.70 s</title></circle>
+<circle cx="785.9" cy="240.8" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.668 m at 0.74 s</title></circle>
+<circle cx="799.3" cy="270.1" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.537 m at 0.78 s</title></circle>
+<circle cx="812.7" cy="301.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.396 m at 0.82 s</title></circle>
+<circle cx="826.1" cy="336.1" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.241 m at 0.86 s</title></circle>
+<circle cx="839.5" cy="357.3" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.146 m at 0.90 s</title></circle>
+<circle cx="852.9" cy="353.3" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.165 m at 0.94 s</title></circle>
+<circle cx="866.3" cy="352.8" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.167 m at 0.98 s</title></circle>
+<circle cx="879.7" cy="355.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.154 m at 1.02 s</title></circle>
+<circle cx="893.1" cy="356.8" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.149 m at 1.06 s</title></circle>
+<circle cx="906.5" cy="356.8" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.149 m at 1.10 s</title></circle>
+<circle cx="919.9" cy="356.8" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.149 m at 1.14 s</title></circle>
+<circle cx="933.3" cy="356.8" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Simscape Multibody: 0.149 m at 1.18 s</title></circle>
+<text x="685.9" y="129.9" font-size="11" fill="#191919" text-anchor="middle">top: 1.10 m at 0.44 s</text>
+<text x="843.7" y="309.6" font-size="11" fill="#191919" text-anchor="start">lands at 0.88 s</text>
+</svg>

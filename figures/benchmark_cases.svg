@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12">
+  <title>The three test problems: a steel ball dropped onto a plate, the same ball launched at 60 degrees, and a steel cube on a tilted plate with friction</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="340" fill="#ffffff"/>
+  <text x="30" y="32" font-size="16" font-weight="600" fill="#191919">The three test problems (simplified, not to scale)</text>
+  <text x="30" y="54" font-size="13" fill="#666666">The same bodies and settings were built in both programs: steel (7850 kg/m³) everywhere, gravity 9.81 m/s² straight down.</text>
+
+  <!-- 1 drop -->
+  <text x="30" y="92" font-size="13" font-weight="600" fill="#191919">1  Drop onto a plate</text>
+  <rect x="60" y="268" width="230" height="14" fill="#d9d9d9" stroke="#9a9a9a"/>
+  <circle cx="190" cy="128" r="20" fill="#bdbdbd" stroke="#6b6b6b"/>
+  <circle cx="190" cy="248" r="20" fill="none" stroke="#9a9a9a" stroke-dasharray="3 3"/>
+  <line x1="190" y1="154" x2="190" y2="222" stroke="#444" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <line x1="120" y1="128" x2="120" y2="268" stroke="#9a9a9a"/>
+  <line x1="114" y1="128" x2="126" y2="128" stroke="#9a9a9a"/>
+  <line x1="114" y1="268" x2="126" y2="268" stroke="#9a9a9a"/>
+  <line x1="126" y1="128" x2="168" y2="128" stroke="#c2c2c2" stroke-dasharray="2 3"/>
+  <text x="112" y="194" fill="#191919" text-anchor="end">1.0 m</text>
+  <text x="112" y="210" fill="#666666" text-anchor="end" font-size="11">to the</text>
+  <text x="112" y="224" fill="#666666" text-anchor="end" font-size="11">centre</text>
+  <text x="218" y="132" fill="#666666" font-size="11">released at rest</text>
+  <text x="60" y="304" fill="#191919">Steel ball, radius 0.1 m (32.9 kg)</text>
+  <text x="60" y="320" fill="#666666">We plotted its height against time</text>
+
+  <!-- 2 launch -->
+  <text x="345" y="92" font-size="13" font-weight="600" fill="#191919">2  Launch at an angle</text>
+  <rect x="355" y="268" width="270" height="14" fill="#d9d9d9" stroke="#9a9a9a"/>
+  <path d="M385,248 Q485,-8 585,248" fill="none" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="385" cy="248" r="20" fill="#bdbdbd" stroke="#6b6b6b"/>
+  <circle cx="585" cy="248" r="20" fill="none" stroke="#9a9a9a" stroke-dasharray="3 3"/>
+  <line x1="385" y1="248" x2="424" y2="180.5" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="385" y1="248" x2="430" y2="248" stroke="#c2c2c2" stroke-dasharray="2 3"/>
+  <path d="M415,248 A30,30 0 0,0 400,222" fill="none" stroke="#444"/>
+  <text x="420" y="240" fill="#191919" font-size="11">60°</text>
+  <text x="432" y="186" fill="#191919">5 m/s</text>
+  <text x="485" y="110" fill="#666666" text-anchor="middle" font-size="11">top after 0.44 s</text>
+  <text x="345" y="304" fill="#191919">Same ball: 2.50 m/s across, 4.33 m/s up</text>
+  <text x="345" y="320" fill="#666666">Lands 0.88 s later, 2.21 m away</text>
+
+  <!-- 3 slide -->
+  <text x="660" y="92" font-size="13" font-weight="600" fill="#191919">3  Slide down a slope</text>
+  <polygon points="680,270 920,183 924.1,194.3 684.1,281.3" fill="#d9d9d9" stroke="#9a9a9a"/>
+  <polygon points="848.3,208.8 868.9,201.2 861.4,180.5 840.8,188.1" fill="#bdbdbd" stroke="#6b6b6b"/>
+  <line x1="825" y1="200.3" x2="762" y2="223.2" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="684.1" y1="281.3" x2="784" y2="281.3" stroke="#9a9a9a" stroke-dasharray="2 3"/>
+  <path d="M744.1,281.3 A60,60 0 0,0 740.5,260.8" fill="none" stroke="#444"/>
+  <text x="750" y="277" fill="#191919">θ</text>
+  <text x="878" y="168" fill="#666666" font-size="11" text-anchor="middle">cube, 0.1 m</text>
+  <text x="660" y="304" fill="#191919">Steel cube (7.85 kg), friction μ = 0.3</text>
+  <text x="660" y="320" fill="#666666">θ = 17°, 20° and 22°; it slides once tan θ &gt; 0.3</text>
+</svg>

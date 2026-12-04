@@ -1,0 +1,378 @@
+exercise,case,program,quantity,unit,t_s,value,source
+free_fall,,simscape,ball centre height,m,0.00,0.9935,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.02,0.9935,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.04,0.9870,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.06,0.9739,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.08,0.9609,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.10,0.9463,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.12,0.9251,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.14,0.9007,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.16,0.8697,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.18,0.8404,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.20,0.8046,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.22,0.7541,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.24,0.7101,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.26,0.6629,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.28,0.6140,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.30,0.5570,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.32,0.5033,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.34,0.4251,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.36,0.3583,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.38,0.2915,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.40,0.2228,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.44,0.1498,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.46,0.1564,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.48,0.1612,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.50,0.1612,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.52,0.1580,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.54,0.1531,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.56,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.58,0.1515,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.60,0.1498,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.62,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.64,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.66,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.68,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.70,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.72,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.74,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.76,0.1498,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.78,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.80,0.1498,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.82,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.84,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.86,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.88,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.90,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.92,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.94,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.96,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,0.98,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,1.00,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,1.50,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,2.00,0.1498,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,2.50,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,3.00,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,3.50,0.1482,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,4.00,0.1498,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,4.50,0.1498,images/ex1_overlay.png
+free_fall,,simscape,ball centre height,m,5.00,0.1498,images/ex1_overlay.png
+free_fall,,adams,ball centre height,m,0.00,0.9995,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.02,0.9995,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.04,0.9929,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.06,0.9871,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.08,0.9700,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.10,0.9514,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.12,0.9300,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.14,0.9043,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.16,0.8757,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.18,0.8400,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.20,0.8114,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.22,0.7600,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.24,0.7274,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.26,0.6629,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.28,0.6286,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.30,0.5529,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.32,0.5086,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.34,0.4343,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.36,0.3743,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.38,0.2914,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.40,0.1886,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.42,0.1257,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.44,0.0943,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.46,0.0957,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.48,0.0971,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.50,0.0986,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.52,0.0986,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.54,0.0986,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.56,0.0986,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.58,0.0986,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.60,0.0986,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.62,0.0986,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.64,0.0986,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.66,0.0986,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.68,0.0986,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.70,0.0986,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.72,0.0986,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.94,0.0971,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.96,0.0986,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,0.98,0.0986,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,1.00,0.0986,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,1.50,0.0986,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,2.00,0.0986,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,2.50,0.0986,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,3.00,0.0986,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,3.50,0.0986,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,4.00,0.0986,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,4.50,0.0986,images/ex1_raw_plots.png
+free_fall,,adams,ball centre height,m,5.00,0.0971,images/ex1_raw_plots.png
+projectile,,adams,ball centre height,m,0.02,0.2280,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.04,0.3071,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.06,0.3863,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.08,0.4559,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.10,0.5303,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.12,0.5921,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.14,0.6586,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.16,0.7124,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.18,0.7631,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.20,0.8169,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.22,0.8596,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.24,0.9055,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.26,0.9420,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.28,0.9768,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.30,1.0037,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.32,1.0338,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.34,1.0544,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.36,1.0718,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.38,1.0844,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.40,1.0971,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.42,1.1034,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.44,1.1034,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.46,1.1034,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.48,1.0971,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.50,1.0876,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.52,1.0749,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.54,1.0591,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.56,1.0369,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.58,1.0132,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.60,0.9799,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.62,0.9515,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.64,0.9103,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.66,0.8707,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.68,0.8311,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.70,0.7773,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.72,0.7266,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.74,0.6681,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.76,0.6063,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.78,0.5430,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.80,0.4765,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.82,0.3989,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.84,0.3277,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.86,0.2517,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.88,0.1678,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.90,0.1393,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.92,0.1409,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.94,0.1441,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.96,0.1441,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,0.98,0.1441,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,1.00,0.1441,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,1.02,0.1441,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,1.04,0.1441,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,1.06,0.1441,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,1.08,0.1441,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,1.10,0.1441,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,1.12,0.1441,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,1.14,0.1441,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,1.16,0.1441,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,1.18,0.1441,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,1.20,0.1441,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,1.30,0.1441,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,1.40,0.1441,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,1.50,0.1441,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,1.60,0.1441,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,1.70,0.1441,images/ex2_overlay.png
+projectile,,adams,ball centre height,m,1.80,0.1441,images/ex2_overlay.png
+projectile,,simscape,ball centre height,m,0.02,0.2290,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.04,0.3183,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.06,0.3941,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.08,0.4665,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.10,0.5367,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.12,0.5970,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.14,0.6554,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.16,0.7109,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.18,0.7719,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.20,0.8217,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.22,0.8647,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.24,0.9009,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.26,0.9382,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.28,0.9744,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.30,1.0050,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.32,1.0344,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.34,1.0525,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.36,1.0729,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.38,1.0830,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.40,1.0955,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.42,1.1000,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.44,1.1034,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.46,1.1000,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.48,1.0966,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.50,1.0853,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.52,1.0729,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.54,1.0536,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.56,1.0321,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.58,1.0050,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.60,0.9767,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.62,0.9439,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.64,0.9088,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.66,0.8658,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.68,0.8206,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.70,0.7697,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.72,0.7143,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.74,0.6679,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.76,0.6045,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.78,0.5367,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.80,0.4688,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.82,0.3964,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.84,0.3172,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.86,0.2414,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.88,0.1566,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.90,0.1464,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.92,0.1577,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.94,0.1645,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.96,0.1667,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,0.98,0.1667,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,1.00,0.1600,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,1.02,0.1543,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,1.04,0.1486,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,1.06,0.1486,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,1.08,0.1486,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,1.10,0.1486,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,1.12,0.1486,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,1.14,0.1486,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,1.16,0.1486,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,1.18,0.1486,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,1.20,0.1486,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,1.30,0.1486,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,1.40,0.1498,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,1.50,0.1498,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,1.60,0.1498,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,1.70,0.1498,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,1.80,0.1486,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,1.90,0.1486,images/ex2_simscape_plot.png
+projectile,,simscape,ball centre height,m,2.00,0.1498,images/ex2_simscape_plot.png
+incline,17,adams,sliding velocity,m/s,0.05,0.0481,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,0.10,0.0604,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,0.15,0.0647,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,0.20,0.0678,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,0.25,0.0709,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,0.30,0.0733,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,0.35,0.0758,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,0.40,0.0789,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,0.45,0.0813,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,0.50,0.0838,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,0.75,0.0974,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,1.00,0.1109,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,1.25,0.1245,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,1.50,0.1374,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,1.75,0.1510,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,2.00,0.1639,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,2.25,0.1775,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,2.50,0.1910,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,2.75,0.2046,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,3.00,0.2187,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,3.25,0.2317,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,3.50,0.2452,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,3.75,0.2588,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,4.00,0.2717,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,4.25,0.2859,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,4.50,0.2989,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,4.75,0.3118,images/ex3_17deg_overlay.png
+incline,17,adams,sliding velocity,m/s,4.95,0.3229,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,0.05,0.0080,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,0.10,0.0117,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,0.15,0.0142,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,0.20,0.0166,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,0.25,0.0191,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,0.30,0.0222,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,0.35,0.0246,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,0.40,0.0277,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,0.45,0.0302,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,0.50,0.0327,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,0.75,0.0474,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,1.00,0.0604,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,1.25,0.0752,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,1.50,0.0906,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,1.75,0.1041,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,2.00,0.1177,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,2.25,0.1325,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,2.50,0.1473,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,2.75,0.1621,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,3.00,0.1762,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,3.25,0.1904,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,3.50,0.2052,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,3.75,0.2194,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,4.00,0.2329,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,4.25,0.2471,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,4.50,0.2613,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,4.75,0.2767,images/ex3_17deg_overlay.png
+incline,17,simscape,sliding velocity,m/s,4.95,0.2884,images/ex3_17deg_overlay.png
+incline,20,adams,sliding velocity,m/s,0.25,0.2044,images/ex3_20deg_overlay.png
+incline,20,adams,sliding velocity,m/s,0.50,0.3390,images/ex3_20deg_overlay.png
+incline,20,adams,sliding velocity,m/s,0.75,0.4886,images/ex3_20deg_overlay.png
+incline,20,adams,sliding velocity,m/s,1.00,0.6282,images/ex3_20deg_overlay.png
+incline,20,adams,sliding velocity,m/s,1.25,0.7828,images/ex3_20deg_overlay.png
+incline,20,adams,sliding velocity,m/s,1.50,0.9274,images/ex3_20deg_overlay.png
+incline,20,adams,sliding velocity,m/s,1.75,1.0670,images/ex3_20deg_overlay.png
+incline,20,adams,sliding velocity,m/s,2.00,1.2115,images/ex3_20deg_overlay.png
+incline,20,adams,sliding velocity,m/s,2.25,1.3561,images/ex3_20deg_overlay.png
+incline,20,adams,sliding velocity,m/s,2.50,1.5057,images/ex3_20deg_overlay.png
+incline,20,adams,sliding velocity,m/s,2.75,1.6652,images/ex3_20deg_overlay.png
+incline,20,adams,sliding velocity,m/s,3.00,1.8048,images/ex3_20deg_overlay.png
+incline,20,adams,sliding velocity,m/s,3.25,1.9544,images/ex3_20deg_overlay.png
+incline,20,adams,sliding velocity,m/s,3.50,2.0940,images/ex3_20deg_overlay.png
+incline,20,adams,sliding velocity,m/s,3.75,2.2436,images/ex3_20deg_overlay.png
+incline,20,adams,sliding velocity,m/s,4.00,2.4031,images/ex3_20deg_overlay.png
+incline,20,adams,sliding velocity,m/s,4.25,2.5377,images/ex3_20deg_overlay.png
+incline,20,adams,sliding velocity,m/s,4.50,2.6923,images/ex3_20deg_overlay.png
+incline,20,adams,sliding velocity,m/s,4.75,2.8319,images/ex3_20deg_overlay.png
+incline,20,adams,sliding velocity,m/s,4.95,2.9615,images/ex3_20deg_overlay.png
+incline,20,simscape,sliding velocity,m/s,0.25,0.1446,images/ex3_20deg_overlay.png
+incline,20,simscape,sliding velocity,m/s,0.50,0.2792,images/ex3_20deg_overlay.png
+incline,20,simscape,sliding velocity,m/s,0.75,0.4188,images/ex3_20deg_overlay.png
+incline,20,simscape,sliding velocity,m/s,1.00,0.5634,images/ex3_20deg_overlay.png
+incline,20,simscape,sliding velocity,m/s,1.25,0.7080,images/ex3_20deg_overlay.png
+incline,20,simscape,sliding velocity,m/s,1.50,0.8476,images/ex3_20deg_overlay.png
+incline,20,simscape,sliding velocity,m/s,1.75,0.9822,images/ex3_20deg_overlay.png
+incline,20,simscape,sliding velocity,m/s,2.00,1.1168,images/ex3_20deg_overlay.png
+incline,20,simscape,sliding velocity,m/s,2.25,1.2614,images/ex3_20deg_overlay.png
+incline,20,simscape,sliding velocity,m/s,2.50,1.4110,images/ex3_20deg_overlay.png
+incline,20,simscape,sliding velocity,m/s,2.75,1.5506,images/ex3_20deg_overlay.png
+incline,20,simscape,sliding velocity,m/s,3.00,1.6802,images/ex3_20deg_overlay.png
+incline,20,simscape,sliding velocity,m/s,3.25,1.8298,images/ex3_20deg_overlay.png
+incline,20,simscape,sliding velocity,m/s,3.50,1.9694,images/ex3_20deg_overlay.png
+incline,20,simscape,sliding velocity,m/s,3.75,2.1140,images/ex3_20deg_overlay.png
+incline,20,simscape,sliding velocity,m/s,4.00,2.2486,images/ex3_20deg_overlay.png
+incline,20,simscape,sliding velocity,m/s,4.25,2.3882,images/ex3_20deg_overlay.png
+incline,20,simscape,sliding velocity,m/s,4.50,2.5377,images/ex3_20deg_overlay.png
+incline,20,simscape,sliding velocity,m/s,4.75,2.6774,images/ex3_20deg_overlay.png
+incline,20,simscape,sliding velocity,m/s,4.95,2.7920,images/ex3_20deg_overlay.png
+incline,22,adams,sliding velocity,m/s,0.25,0.2769,images/ex3_22deg_overlay.png
+incline,22,adams,sliding velocity,m/s,0.50,0.5301,images/ex3_22deg_overlay.png
+incline,22,adams,sliding velocity,m/s,0.75,0.7278,images/ex3_22deg_overlay.png
+incline,22,adams,sliding velocity,m/s,1.00,0.9573,images/ex3_22deg_overlay.png
+incline,22,adams,sliding velocity,m/s,1.25,1.2025,images/ex3_22deg_overlay.png
+incline,22,adams,sliding velocity,m/s,1.50,1.4320,images/ex3_22deg_overlay.png
+incline,22,adams,sliding velocity,m/s,1.75,1.6851,images/ex3_22deg_overlay.png
+incline,22,adams,sliding velocity,m/s,2.00,1.9066,images/ex3_22deg_overlay.png
+incline,22,adams,sliding velocity,m/s,2.25,2.1361,images/ex3_22deg_overlay.png
+incline,22,adams,sliding velocity,m/s,2.50,2.3892,images/ex3_22deg_overlay.png
+incline,22,adams,sliding velocity,m/s,2.75,2.6187,images/ex3_22deg_overlay.png
+incline,22,adams,sliding velocity,m/s,3.00,2.8639,images/ex3_22deg_overlay.png
+incline,22,adams,sliding velocity,m/s,3.25,3.1013,images/ex3_22deg_overlay.png
+incline,22,adams,sliding velocity,m/s,3.50,3.3228,images/ex3_22deg_overlay.png
+incline,22,adams,sliding velocity,m/s,3.75,3.5759,images/ex3_22deg_overlay.png
+incline,22,adams,sliding velocity,m/s,4.00,3.8054,images/ex3_22deg_overlay.png
+incline,22,adams,sliding velocity,m/s,4.25,4.0348,images/ex3_22deg_overlay.png
+incline,22,adams,sliding velocity,m/s,4.50,4.2880,images/ex3_22deg_overlay.png
+incline,22,adams,sliding velocity,m/s,4.75,4.5095,images/ex3_22deg_overlay.png
+incline,22,adams,sliding velocity,m/s,4.95,4.6994,images/ex3_22deg_overlay.png
+incline,22,simscape,sliding velocity,m/s,0.25,0.1978,images/ex3_22deg_overlay.png
+incline,22,simscape,sliding velocity,m/s,0.50,0.4351,images/ex3_22deg_overlay.png
+incline,22,simscape,sliding velocity,m/s,0.75,0.6566,images/ex3_22deg_overlay.png
+incline,22,simscape,sliding velocity,m/s,1.00,0.8703,images/ex3_22deg_overlay.png
+incline,22,simscape,sliding velocity,m/s,1.25,1.0839,images/ex3_22deg_overlay.png
+incline,22,simscape,sliding velocity,m/s,1.50,1.3212,images/ex3_22deg_overlay.png
+incline,22,simscape,sliding velocity,m/s,1.75,1.5427,images/ex3_22deg_overlay.png
+incline,22,simscape,sliding velocity,m/s,2.00,1.7563,images/ex3_22deg_overlay.png
+incline,22,simscape,sliding velocity,m/s,2.25,1.9699,images/ex3_22deg_overlay.png
+incline,22,simscape,sliding velocity,m/s,2.50,2.2073,images/ex3_22deg_overlay.png
+incline,22,simscape,sliding velocity,m/s,2.75,2.4209,images/ex3_22deg_overlay.png
+incline,22,simscape,sliding velocity,m/s,3.00,2.6582,images/ex3_22deg_overlay.png
+incline,22,simscape,sliding velocity,m/s,3.25,2.8797,images/ex3_22deg_overlay.png
+incline,22,simscape,sliding velocity,m/s,3.50,3.0934,images/ex3_22deg_overlay.png
+incline,22,simscape,sliding velocity,m/s,3.75,3.3149,images/ex3_22deg_overlay.png
+incline,22,simscape,sliding velocity,m/s,4.00,3.5443,images/ex3_22deg_overlay.png
+incline,22,simscape,sliding velocity,m/s,4.25,3.7658,images/ex3_22deg_overlay.png
+incline,22,simscape,sliding velocity,m/s,4.50,3.9794,images/ex3_22deg_overlay.png
+incline,22,simscape,sliding velocity,m/s,4.75,4.0427,images/ex3_22deg_overlay.png
+incline,22,simscape,sliding velocity,m/s,4.95,4.0427,images/ex3_22deg_overlay.png

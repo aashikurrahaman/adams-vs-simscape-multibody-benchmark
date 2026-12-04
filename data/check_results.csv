@@ -1,0 +1,21 @@
+exercise,quantity,unit,theory,adams,simscape,note
+free fall,start height of ball centre,m,1.00 (both),1.000,0.994,
+free fall,resting height of ball centre,m,0.10 if the plate top is at 0,0.099,0.149,the 0.05 m offset matches half the plate thickness
+free fall,drop before contact,m,,0.901,0.845,
+free fall,time to first contact,s,0.429 / 0.415,,,theory for each program's own set-up
+free fall,fitted g from the falling part,m/s2,9.81,9.66 ± 0.23,9.82 ± 0.18,
+free fall,rms difference from free fall,mm,0,6.1,4.2,
+free fall,largest rise after impact,mm,225 if e = 0.5,0,12,no real bounce in either program
+projectile,fitted g,m/s2,9.81,9.85 ± 0.01,9.80 ± 0.02,
+projectile,vertical launch speed,m/s,4.330,4.356,4.318,
+projectile,time to the top,s,0.441,0.442,0.440,
+projectile,rise above launch height,m,0.956,0.963,0.951,
+projectile,back at launch height,s,0.883,0.885,0.881,
+projectile,range,m,2.207,,,x was not plotted in the report
+projectile,rms difference from the parabola,mm,0,7.0,5.5,
+incline,acceleration at 17 deg,m/s2,0.0538 along / 0.0514 horizontal,0.0537,0.0574,
+incline,friction coefficient implied at 17 deg,-,0.3,0.3000,0.2993 (horizontal) / 0.2996 (along),
+incline,acceleration at 20 deg,m/s2,0.5897 along / 0.5541 horizontal,0.5890,0.5636,
+incline,friction coefficient implied at 20 deg,-,0.3,0.3001,0.2989 (horizontal) / 0.3028 (along),
+incline,acceleration at 22 deg,m/s2,0.9462 along / 0.8773 horizontal,0.9472,0.8914,
+incline,friction coefficient implied at 22 deg,-,0.3,0.2999,0.2983 (horizontal) / 0.3060 (along),
