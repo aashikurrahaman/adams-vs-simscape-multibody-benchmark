@@ -2,7 +2,7 @@
 
 *M1 International Master in Transportation and Energy, INSA Hauts-de-France · Industrial-based project (MITE 1) · October 2025 to January 2026*
 
-Multibody simulation programs predict how mechanisms move: car suspensions, landing gear, robot arms. Two of the most widely used are **MSC Adams View** (Hexagon) and **Simscape Multibody** (MathWorks). In Adams you build the mechanism from 3D geometry; in Simscape Multibody you connect blocks inside Simulink. In this project our team of four built the same three problems in both programs. We compared the results, how easy each model was to set up, and what each tool does best, so that upcoming students and engineers can pick the right tool for their work.
+Multibody simulation programs predict how mechanisms move: car suspensions, landing gear, robot arms. Two of the most widely used are **MSC Adams View** (Hexagon's at the time; Adams is now a Cadence product) and **Simscape Multibody** (MathWorks). In Adams you build the mechanism from 3D geometry; in Simscape Multibody you connect blocks inside Simulink. In this project our team of four built the same three problems in both programs. We compared the results, how easy each model was to set up, and what each tool does best, so that upcoming students and engineers can pick the right tool for their work.
 
 This page summarises the 40-page technical note we handed in. It also adds a check I made later: I read the curves back off our report's charts and compared both programs with the hand calculation.
 
@@ -310,7 +310,7 @@ Chapter 7 of our report is a step-by-step tutorial for beginners. In short:
 5. A first test model: a Sine Wave block into a Scope. Run it and open the Scope.
 
 **Adams View**
-1. Get the Student Edition from Hexagon's academic portal. Install Adams View, Adams Solver and the Adams PostProcessor.
+1. Get the Student Edition. We downloaded ours from Hexagon's student portal, which no longer offers it now that Adams has moved to Cadence; ask your university's software service or check Cadence's site for the current version. Install Adams View, Adams Solver and the Adams PostProcessor.
 2. Create a new model and choose its name, gravity and units, for example MMKS (mm, kg, N, s, degrees).
 3. Build the parts from the Bodies tab, choose which body is the ground, and give the parts a material, so that their mass and inertia are right.
 4. Add joints, contacts, forces and motions from the Connectors, Forces and Motions tabs.
@@ -347,7 +347,7 @@ The screenshots and charts in `images/` come from our report, re-saved without m
 ## References
 
 1. MathWorks, *Simscape Multibody documentation*: [Spatial Contact Force block](https://www.mathworks.com/help/sm/ref/spatialcontactforce.html) (contact and friction law, critical velocity).
-2. Hexagon, [Adams multibody dynamics simulation](https://hexagon.com/products/product-groups/computer-aided-engineering-software/adams), product page.
+2. Cadence, [Adams Suite for Multibody Dynamics Simulation](https://www.cadence.com/en_US/home/resources/product-briefs/adams-pb.html), product brief. Adams came to Cadence with Hexagon's design and engineering business ([sale announced in September 2025](https://hexagon.com/about/news-media/press-releases/2388244/hexagon-agrees-sale-of-design-engineering-business-to-cadence-for-2-7bn-eur)).
 3. MSC Software, *Adams Tutorial Kit for Mechanical Engineering Courses*, 3rd edition.
 4. C. Chávez-Olivares, E. Rubio and C. Guzmán, "Study of dynamic simulators with ADAMS and Matlab/Simulink for control systems", *Revista Internacional de Métodos Numéricos para Cálculo y Diseño en Ingeniería*, 38(2), 2022. [doi:10.23967/j.rimni.2022.04.001](https://doi.org/10.23967/j.rimni.2022.04.001)
 5. R. J. Pulles, [*Controller design for ADAMS models using Matlab/SIMULINK interaction*](https://pure.tue.nl/ws/files/4339937/614916.pdf), DCT report 2003.029, Eindhoven University of Technology, 2003.
