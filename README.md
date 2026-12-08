@@ -178,7 +178,7 @@ From these charts our report concluded that the block slides at every test angle
 
 *This section is my re-analysis, done after the project.*
 
-Our report compared the two programs with each other. For this page I compared both with theory. The simulation files and exported data were not kept, so I read the curves back off the report's charts. A short script ([analysis/digitise_plots.py](analysis/digitise_plots.py)) finds each curve's colour in every pixel column and converts its position into a value, using two gridlines of known value on each axis. One pixel is about 3 mm on the height charts and between 0.001 and 0.016 m/s on the speed charts. The 377 points it read are in [data/digitised_curves.csv](data/digitised_curves.csv). [analysis/check_against_theory.py](analysis/check_against_theory.py) does the rest.
+Our report compared the two programs with each other. For this page I compared both with theory. The simulation files and exported data were not kept, so I read the curves back off the report's charts, pixel column by pixel column, converting each position into a value with two gridlines of known value on each axis. One pixel is about 3 mm on the height charts and between 0.001 and 0.016 m/s on the speed charts. The 377 points read are in [data/digitised_curves.csv](data/digitised_curves.csv), and the comparison with theory is in [data/check_results.csv](data/check_results.csv).
 
 ### Drop and launch
 
@@ -316,22 +316,10 @@ Chapter 7 of our report is a step-by-step tutorial for beginners. In short:
 4. Add joints, contacts, forces and motions from the Connectors, Forces and Motions tabs.
 5. Run a simulation, play the animation, and plot measures (positions, velocities, contact forces) in the PostProcessor.
 
-## Reproduce my checks
-
-```
-python analysis/digitise_plots.py         # reads the curves off images/*.png  ->  data/digitised_curves.csv
-python analysis/check_against_theory.py   # hand calculations and comparisons  ->  data/check_results.csv, figures/*.svg
-```
-
-Both scripts need Python 3 and nothing else.
-
 ## Files
 
 ```
 ├── README.md
-├── analysis/
-│   ├── digitise_plots.py         reads the report's charts back into numbers
-│   └── check_against_theory.py   hand calculations, comparisons, figures 11 and 12
 ├── data/
 │   ├── digitised_curves.csv      377 points read off the charts, with the chart each came from
 │   └── check_results.csv         theory against both programs, quantity by quantity
