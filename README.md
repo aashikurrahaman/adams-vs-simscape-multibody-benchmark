@@ -14,7 +14,7 @@ This page summarises the 40-page technical note we handed in. It also adds a che
 | **Software** | MSC Adams View 2025.1 Student Edition; MATLAB and Simulink with Simscape Multibody (academic licence) |
 | **What we delivered** | A 40-page technical note, including a beginner's tutorial for both programs; an A0 project poster; an oral defence |
 
-## Verdict
+## Abstract
 
 Both programs get the textbook answers on all three problems: a steel ball dropped onto a plate, the same ball launched at 60°, and a steel block sliding down a slope, each built with identical geometry, materials and friction. For the launched ball, both peak at 1.10 m after 0.44 s and land back on the plate after 0.88 s; the hand calculation gives 1.106 m, 0.441 s and 0.883 s.
 
@@ -25,7 +25,7 @@ Both programs get the textbook answers on all three problems: a steel ball dropp
 
 Our submitted report missed three things, covered in [Corrections to the submitted report](#corrections-to-the-submitted-report). Neither model actually bounces, so restitution was never really tested. On the slope, the two programs most likely plotted different quantities: Adams the speed along the slope, Simscape probably only its horizontal part. That explains why the report found Adams "slightly faster"; compared like for like, both follow the hand calculation, and every run implies a friction coefficient between 0.298 and 0.300, against the 0.3 we entered. Finally, the ball fell 0.90 m before touching the plate in Adams and 0.85 m in Simscape.
 
-## Why compare these two programs?
+## Objective
 
 Both programs solve the same physics, Newton's laws for rigid bodies joined together, but they come from different worlds.
 
@@ -34,7 +34,7 @@ Both programs solve the same physics, Newton's laws for rigid bodies joined toge
 
 Our university gave us both programs, but we had no head-to-head comparison telling us which one is more accurate, or easier to use, for the same mechanical model. So we built the same three problems in both programs and kept every physical parameter identical.
 
-## The three test problems
+## Methodology & Modelling
 
 ![The three test problems](figures/benchmark_cases.svg)
 
@@ -61,9 +61,9 @@ All bodies are steel (7850 kg/m³) and gravity is 9.81 m/s² in both programs.
 | **Slope** | The plate is rotated inside the Rigid Transform, one run each at 17°, 20° and 22° | The plate sits on a revolute joint, and a motion tilts it up from flat; separate runs at each test angle gave the speed plots |
 | **Output** | Joint sensor to a Scope, exported to Excel | Measures in the PostProcessor, exported to Excel |
 
-## Results, as in our report
+## Results
 
-### 1  Drop onto a plate
+### 1  Free Fall & Impact (Restitution)
 
 ![Simscape Multibody model of the drop test](images/ex1_simscape_model.png)
 
@@ -95,7 +95,7 @@ Both programs drop the ball along the same parabola, which shows that gravity, m
 
 </details>
 
-### 2  Launch at an angle
+### 2  Projectile Motion
 
 ![Simscape Multibody model of the launch test](images/ex2_simscape_model.png)
 
@@ -130,7 +130,7 @@ The two curves lie on top of each other, so the two ways of giving the ball its 
 
 </details>
 
-### 3  Slide down a slope
+### 3  Friction & Inclined Plane Test (Static vs. Dynamic)
 
 Here we tested the two programs in different ways on purpose. In Simscape we fixed the plate at 17°, 20° and 22°, one run each, and watched whether the block moved. In Adams we tilted the plate slowly upwards to see at which angle the block breaks away, and also ran it at the three fixed angles.
 
@@ -234,7 +234,7 @@ I cannot prove this without the model files, which were not kept. Re-exporting S
 
 One more detail: at 17° the Adams curve jumps to about 0.06 m/s in the first tenth of a second and only then follows the expected slope. Contact friction in multibody programs is usually blended in over a small range of sliding speed (Simscape calls it the critical velocity, Adams the stiction transition velocity), so a block can slip a little before full friction takes hold. That is the most likely cause, but I did not check the Adams setting.
 
-## Which one should you use?
+## Benchmark Trade-off Matrix
 
 At the end of the project we scored both programs on nine criteria, based on our experience with these three problems:
 
@@ -257,7 +257,7 @@ Our recommendation:
 
 Looking back, two things about this table deserve a comment. The scores are our judgement after one project, not measurements: the two speed scores, for example, were never timed. And Adams's 5/5 for mechatronics contradicts its own justification; 3/5, the same as for control integration, would be consistent. It does not change the recommendation.
 
-## How we ran the project
+## Project Planning
 
 We ran the project over 16 weeks in a plan–do–check–act cycle. The first four weeks went to planning, learning the two programs and reading earlier comparisons. Weeks 4 to 11 were for modelling and benchmarking each problem in both programs, weeks 7 to 14 for checking, and weeks 12 to 16 for the report, the poster and the defence.
 
@@ -290,7 +290,7 @@ We ran the project over 16 weeks in a plan–do–check–act cycle. The first f
 - **The horizontal-speed explanation is an inference.** It rests on three independent clues and fits all of them, but proving it would need the model files. One thing points the other way: in the screenshot of the Simscape model (Figure 8), the cube's 6-DOF Joint hangs from the tilted plate frame, and a joint normally reports position and velocity in that base frame, which would give the speed along the slope. But the Scope in that screenshot is not connected to any signal, so the curves we plotted must have come from a signal the screenshot does not show.
 - **Contact settings.** The report did not record the stiffness and damping used in either program's contact model, so I cannot say exactly why the impacts were so heavily damped.
 
-## Getting started with either program
+## Tutorial
 
 Chapter 7 of our report is a step-by-step tutorial for beginners. In short:
 
@@ -308,7 +308,7 @@ Chapter 7 of our report is a step-by-step tutorial for beginners. In short:
 4. Add joints, contacts, forces and motions from the Connectors, Forces and Motions tabs.
 5. Run a simulation, play the animation, and plot measures (positions, velocities, contact forces) in the PostProcessor.
 
-## Repository contents
+## Files
 
 ```
 ├── README.md
@@ -324,7 +324,7 @@ Chapter 7 of our report is a step-by-step tutorial for beginners. In short:
 
 The screenshots and charts in `images/` come from our report, re-saved without metadata; the MATLAB and Adams logos we had pasted above some screenshots are cropped out. The Simulink and Adams model files are not included.
 
-## Bibliography
+## References
 
 1. MathWorks, *Simscape Multibody documentation*: [Spatial Contact Force block](https://www.mathworks.com/help/sm/ref/spatialcontactforce.html) (contact and friction law, critical velocity).
 2. Cadence, [Adams Suite for Multibody Dynamics Simulation](https://www.cadence.com/en_US/home/resources/product-briefs/adams-pb.html), product brief. Adams came to Cadence with Hexagon's design and engineering business ([sale announced in September 2025](https://hexagon.com/about/news-media/press-releases/2388244/hexagon-agrees-sale-of-design-engineering-business-to-cadence-for-2-7bn-eur)).
