@@ -289,15 +289,6 @@ We ran the project over 16 weeks in a plan–do–check–act cycle. The first f
 - **The horizontal-speed explanation is an inference.** It rests on three independent clues and fits all of them, but proving it would need the model files. One thing points the other way: in the screenshot of the Simscape model (Figure 8), the cube's 6-DOF Joint hangs from the tilted plate frame, and a joint normally reports position and velocity in that base frame, which would give the speed along the slope. But the Scope in that screenshot is not connected to any signal, so the curves we plotted must have come from a signal the screenshot does not show.
 - **Contact settings.** The report did not record the stiffness and damping used in either program's contact model, so I cannot say exactly why the impacts were so heavily damped.
 
-## If we ran it again
-
-1. **Make the models truly identical.** Use the same origin in both programs (the plate's top face at zero) and the same release height. Plot the same quantity, the speed along the slope, and export the data as CSV files rather than charts.
-2. **Test restitution properly.** Pick a target coefficient of restitution, say e = 0.8. Use Adams's restitution-based contact or tune its IMPACT stiffness and damping, tune Simscape's contact stiffness and damping to the same e, and compare the successive bounce heights with h_n = e^(2n) h₀.
-3. **Test right around the slip angle.** Runs at 16.5°, 16.8° and 17° would show how each program's friction blending (critical velocity, stiction transition velocity) lets a block creep near the limit.
-4. **Measure the speed claim.** Time each run, count solver steps, and use the same tolerances in both programs.
-5. **Measure usability.** Time how long each model takes to build from scratch, and count the blocks or objects it needs.
-6. **Keep the model files with the results.**
-
 ## Getting started with either program
 
 Chapter 7 of our report is a step-by-step tutorial for beginners. In short:
