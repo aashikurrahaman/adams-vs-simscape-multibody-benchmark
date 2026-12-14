@@ -179,7 +179,7 @@ From these charts our report concluded that the block slides at every test angle
 
 *This section is my re-analysis, done after the project.*
 
-Our report compared the two programs with each other. For this page I compared both with theory. The simulation files and exported data were not kept, so I read the curves back off the report's charts, pixel column by pixel column, converting each position into a value with two gridlines of known value on each axis. One pixel is about 3 mm on the height charts and between 0.001 and 0.016 m/s on the speed charts. The 377 points read are in [data/digitised_curves.csv](data/digitised_curves.csv), and the comparison with theory is in [data/check_results.csv](data/check_results.csv).
+Our report compared the two programs with each other. For this page I compared both with theory. The simulation files and exported data were not kept, so I read the curves back off the report's charts, pixel column by pixel column, converting each position into a value with two gridlines of known value on each axis. One pixel is about 3 mm on the height charts and between 0.001 and 0.016 m/s on the speed charts. In total I read 377 points.
 
 ### Drop and launch
 
@@ -307,22 +307,6 @@ Chapter 7 of our report is a step-by-step tutorial for beginners. In short:
 3. Build the parts from the Bodies tab, choose which body is the ground, and give the parts a material, so that their mass and inertia are right.
 4. Add joints, contacts, forces and motions from the Connectors, Forces and Motions tabs.
 5. Run a simulation, play the animation, and plot measures (positions, velocities, contact forces) in the PostProcessor.
-
-## Files
-
-```
-├── README.md
-├── data/
-│   ├── digitised_curves.csv      377 points read off the charts, with the chart each came from
-│   └── check_results.csv         theory against both programs, quantity by quantity
-├── figures/
-│   ├── benchmark_cases.svg       figure 1
-│   ├── fall_and_projectile.svg   figure 11
-│   └── friction_check.svg        figure 12
-└── images/                       screenshots and charts from our report
-```
-
-The screenshots and charts in `images/` come from our report, re-saved without metadata; the MATLAB and Adams logos we had pasted above some screenshots are cropped out. The Simulink and Adams model files are not included.
 
 ## References
 
