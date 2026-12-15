@@ -1,323 +1,563 @@
-# Adams View or Simscape Multibody? A benchmark on three textbook problems
+# A benchmark between Adams View and MATLAB Simscape Multibody
 
-*M1 International Master in Transportation and Energy, INSA Hauts-de-France · Industrial-based project (MITE 1) · October 2025 to January 2026*
+**Technical Note**
 
-Multibody simulation programs predict how mechanisms move: car suspensions, landing gear, robot arms. Two of the most widely used are **MSC Adams View** (Hexagon's at the time; Adams is now a Cadence product) and **Simscape Multibody** (MathWorks). In Adams you build the mechanism from 3D geometry; in Simscape Multibody you connect blocks inside Simulink. In this project our team of four built the same three problems in both programs. We compared the results, how easy each model was to set up, and what each tool does best, so that upcoming students and engineers can pick the right tool for their work.
+For action: Tarik SADAT  
+Compiled by: PRAJAPATI, Nirav Prajapati · RAHAMAN, Ashikur · RAJABARLOW, Patrick Jones · SARKER, Dhiman Chandra  
+Date: 30th January 2026
 
-This page summarises the 40-page technical note we handed in. It also adds a check I made later: I read the curves back off our report's charts and compared both programs with the hand calculation.
+**Theme:** MITE 1 – Industrial Based Project
 
-| | |
-|---|---|
-| **Team** | Nirav Prajapati, Ashikur Rahaman, Patrick Jones Rajabarlow, Dhiman Chandra Sarker |
-| **Supervisor** | Mr Tarik Sadat |
-| **Period** | 15 October 2025 to 30 January 2026 (report and defence on 30 January 2026) |
-| **Software** | MSC Adams View 2025.1 Student Edition; MATLAB and Simulink with Simscape Multibody (academic licence) |
-| **What we delivered** | A 40-page technical note, including a beginner's tutorial for both programs; an A0 project poster; an oral defence |
+**Objective:** Publication of the results of homework project entitled: A benchmark between Adams View and MATLAB Simscape Multibody
+
+## Summary – conclusion
+
+In this project, we tried to make a benchmark between MSC Adams View and Matlab Simscape Multibody by modeling impact, friction, and projectile motion. We wanted to see how well each tool of these software handles these simulations. Both match up closely with theoretical results, so accuracy isn’t the issue. Their strengths just lie in different areas. Adams View stands out when it comes to detailed contact mechanics and showing geometry in depth. On the other hand, Simscape makes it easy to build models with block diagrams and plug in control systems without hassle. So the bottom line is : Adams works best for mechanical analysis, while Simscape is the top pick for mechatronic design.
 
 ## Abstract
 
-Both programs get the textbook answers on all three problems: a steel ball dropped onto a plate, the same ball launched at 60°, and a steel block sliding down a slope, each built with identical geometry, materials and friction. For the launched ball, both peak at 1.10 m after 0.44 s and land back on the plate after 0.88 s; the hand calculation gives 1.106 m, 0.441 s and 0.883 s.
+Benchmarking is done on an individual basis: different sets of problems are used, and the procedures and conditions considered to measure computational efficiency are also different. In this scenario, it becomes almost impossible to compare the performance of the different available simulation methods objectively and quantitatively. To address this, this report directly compares two of the top Multibody Dynamics (MBD) simulation packages: MSC Adams View and MathWorks Simscape Multibody. The main objective is to evaluate the accuracy, usability, and computational efficiency of both environments when handling core mechanical problems.
 
-| If the job is… | Use |
-|---|---|
-| a purely mechanical study: contact, 3D geometry, a CAD-like workflow | **Adams View** |
-| a mechanism designed together with its controller | **Simscape Multibody** |
+Here’s what the study covers: three classic exercises. The first exercise simulates a steel ball dropping onto a steel plate, providing valuable insights into the modeling of impact dynamics and energy restitution. This scenario is particularly informative for understanding how each software handles sudden contact events and the subsequent force responses. The second exercise investigates a steel block sliding down an inclined plane, which serves as a classic testbed for analyzing frictional behavior and the accuracy of force predictions under constant acceleration. The third exercise involves the kinematic analysis of a projectile launched at a 60-degree angle, allowing for a direct assessment of each tool’s handling of non-linear motion, trajectory calculation, and time-dependent variables.
 
-Our submitted report missed three things, covered in [Corrections to the submitted report](#corrections-to-the-submitted-report). Neither model actually bounces, so restitution was never really tested. On the slope, the two programs most likely plotted different quantities: Adams the speed along the slope, Simscape probably only its horizontal part. That explains why the report found Adams "slightly faster"; compared like for like, both follow the hand calculation, and every run implies a friction coefficient between 0.298 and 0.300, against the 0.3 we entered. Finally, the ball fell 0.90 m before touching the plate in Adams and 0.85 m in Simscape.
+The results show what each tool does best. Each software solution brings its own set of unique advantages to the table. Adams stands out for its contact formulation, while Simscape’s block-diagram modeling makes system setup more intuitive. Based on these findings, we offer practical recommendations for using each tool in academic research and engineering projects.
 
-## Objective
+## Ch.1 Introduction
 
-Both programs solve the same physics, Newton's laws for rigid bodies joined together, but they come from different worlds.
+**Context:** Multibody Dynamics (MBD) simulation has become the heart of modern mechanical engineering. When it comes to building and simulating complex mechanical systems, ADAMS stands out. It handles geometric visualization well and comes packed with powerful mechanical solvers. But here’s the catch: ADAMS doesn’t make it easy to analyze dynamic behavior or design controllers for these systems. That’s where Matlab/Simulink comes in. With its wide range of built-in control strategies and analysis tools covering both linear and nonlinear cases it simplifies these tasks a lot.
 
-- **Adams View** works like a CAD program. You draw the parts in 3D, join them, and add contacts, forces and motions. Its integrators, GSTIFF and WSTIFF, are designed for the stiff equations that sudden contact produces. It is an established tool in the automotive and aerospace industries, for suspensions, landing gear and engine mechanisms.
-- **Simscape Multibody** (formerly SimMechanics) builds the same model from blocks connected in Simulink. It assembles the equations of motion and hands them to MATLAB's solvers: ode45 for smooth motion, ode15s for stiff problems such as collisions. Because the controller can sit in the same diagram as the mechanism, it is a common choice in robotics and mechatronics.
+**Software Overview & Industrial Relevance :**
 
-Our university gave us both programs, but we had no head-to-head comparison telling us which one is more accurate, or easier to use, for the same mechanical model. So we built the same three problems in both programs and kept every physical parameter identical.
+**MSC Adams View :**
 
-## Methodology & Modelling
+- Adams (Automatic Dynamic Analysis of Mechanical Systems) stands out as the gold standard for multibody dynamics. It runs on a maximal coordinate system and brings in specialized solvers like GSTIFF and WSTIFF, both built to tackle stiff differential-algebraic equations (DAEs). The interface feels familiar if you’ve used standard CAD software it’s very much centered around geometry.
+- It is important to note here that GSTIFF (Gear Stiff) and WSTIFF (Wielenga Stiff) are the specific numerical integration algorithms (solvers) used by MSC Adams to calculate the behavior of mechanical systems over time.
+- In industry, Adams really proves its worth. Automotive and aerospace engineers rely on it for everything from vehicle suspension kinematics and ride and handling studies to landing gear dynamics and engine mechanism analysis. Adams isn’t just about crunching numbers; it’s about accuracy. The software handles tough contact problems and flexible bodies with ease, making it essential for high-fidelity virtual prototyping. Companies count on Adams to deliver the physical accuracy they need to cut down on expensive physical tests.
 
-![The three test problems](figures/benchmark_cases.svg)
+**Matlab Simscape Multibody :**
 
-*Figure 1. The three problems (my drawing, not to scale).*
+- Simscape Multibody, which used to be called SimMechanics, gives you a way to simulate 3D mechanical systems right inside Simulink. It’s not like Adams view here, you build your models by dragging and connecting blocks that stand in for bodies, joints, and forces. The software pulls everything together, sets up the equations of motion for your whole system.
+- The system sets up the full equations of motion, then passes them straight to MATLAB’s built-in ODE solvers like ode45 or ode15s. Where Ode45 (based on the Runge-Kutta (4,5) formula) is the standard solver for non-stiff problems, offering a good balance of accuracy and speed for smooth motion. ode15s, on the other hand, is a variable-order solver specifically designed for stiff systems such as those involving high-speed collisions or stiff springs. This solver adapts its order on the fly and tackles stiff systems head-on, much like GSTIFF in Adams view software.
+- In real-world engineering, Simscape leads the way in robotics, mechatronics, and control system design. Its deep integration with Simulink makes it the top pick for engineers building control logic like PID controllers for robotic arms right alongside the physical model. Everything comes together in one place with Model-Based Design, so you can simulate both the mechanical system and the electronic control unit (ECU) in a single, unified environment.
 
-| | 1 Drop | 2 Launch | 3 Slope |
-|---|---|---|---|
-| **Moving body** | Steel ball, radius 0.1 m (32.9 kg) | The same ball | Steel cube, 0.1 m (7.85 kg) |
-| **Start** | At rest, centre 1.0 m up | 5 m/s at 60°: 2.50 m/s across, 4.33 m/s up | At rest on a 10.0 × 1.0 × 0.1 m steel plate |
-| **Contact** | Ball on a fixed steel plate | The ball lands on the plate | Cube on the plate, static and dynamic friction coefficient both 0.3 |
-| **What we compared** | Height against time | Height against time | Speed against time at 17°, 20° and 22°, and the angle at which the block starts to slide |
+**Problem Statement & Motivation:** This assignment aims to set a benchmark between two software tools by evaluating them directly against each other. The process begins with capturing real-world motion and user interactions, which are then input into each software to observe how effectively they can simulate and visually represent these events. By conducting this hands-on examination, we gain valuable insights into the strengths and weaknesses of each tool. The primary objectives are to assess which software offers a more intuitive and user-friendly experience, delivers more accurate results in replicating real-world scenarios, and processes information more efficiently in terms of speed.
 
-All bodies are steel (7850 kg/m³) and gravity is 9.81 m/s² in both programs.
+These factors are not only essential for users seeking reliable and quick solutions, but are also critical for both students who are learning about simulation technologies and engineers who depend on precision and efficiency in their professional work. Ultimately, this comparison will highlight practical differences that might influence the choice of software in educational or industrial contexts, ensuring that users can make well-informed decisions based on both performance and usability.
 
-## How each program builds the model
+## Ch.2 Objective
 
-| Step | Simscape Multibody | Adams View |
-|---|---|---|
-| **Set-up** | World Frame, Mechanism Configuration (gravity) and Solver Configuration blocks | A new model with gravity and units; parts are drawn in the 3D window |
-| **Moving body** | A Spherical Solid or Brick Solid block, joined to the world by a 6-DOF Joint so it can move freely | A rigid body with steel as its material, so Adams works out its mass and inertia |
-| **Plate** | A Brick Solid held in place by a Rigid Transform | A box fixed to the ground with a Fixed joint |
-| **Contact** | A Spatial Contact Force block (stiffness, damping, friction) | A solid-to-solid Contact: the IMPACT function for the normal force, plus friction coefficients for the slope |
-| **Launch velocity** | "State Targets" on the 6-DOF Joint: vx = 2.50 m/s and vz = 4.33 m/s, at high priority | The initial velocity in the ball's properties |
-| **Slope** | The plate is rotated inside the Rigid Transform, one run each at 17°, 20° and 22° | The plate sits on a revolute joint, and a motion tilts it up from flat; separate runs at each test angle gave the speed plots |
-| **Output** | Joint sensor to a Scope, exported to Excel | Measures in the PostProcessor, exported to Excel |
+The main objective of this report is to identify:
 
-## Results
+- How do MSC Adams View and MATLAB Simscape Multibody compare in terms of usability for modeling and simulating multibody dynamic systems?
+- How consistent and accurate are the simulation results produced by both tools when applied to the same mechanical system?
 
-### 1  Free Fall & Impact (Restitution)
+To address these questions,this report sets up a head-to-head comparison between MSC Adams View and MATLAB Simscape Multibody. We built the three same multibody systems in both, then compared how each one handled the dynamics looking at both the graphs and the numbers that came out as the result of simulation. We dug into three big areas : how easy it is to use each tool (from setting up models to learning the software), how close their results match for kinematics and dynamics, and how efficient they are in terms of simulation speed and reliability.
 
-![Simscape Multibody model of the drop test](images/ex1_simscape_model.png)
+In the end, we want to give upcoming students and professional engineers some real, practical advice to help them pick the right tool for their multibody dynamics work in their career and some tutorials to learn these two softwares.
 
-*Figure 2. The drop test in Simscape Multibody. The ball is joined to the World Frame by a 6-DOF Joint, so gravity alone moves it. The Base Plate is fixed through a Rigid Transform. The Spatial Contact Force block (dashed connections) keeps the ball from passing through the plate.*
+## Ch.3 Project Planning
 
-![Adams View model of the drop test](images/ex1_adams_model.png)
+To ensure a structured and efficient workflow, the project planning phase was organized around specific tasks, critical deadlines, and milestones. This approach ensured the project remained on its intended trajectory and that all targets were met according to the schedule.
 
-*Figure 3. The same test in Adams View, with the ball above the dark plate and the contact marked CONTACT_1. The grey graduation cap is the Student Edition's watermark.*
+### 3.1 Project Schedule (Gantt Chart)
 
-![Ball height against time in both programs](images/ex1_overlay.png)
+The project schedule was established using a Gantt chart, the timeline was divided into four key phases, Following the PDCA (Plan-Do-Check-Act) cycle.
 
-*Figure 4. Height of the ball's centre against time, both programs on one chart (our report's colours: Adams View orange, MATLAB blue). Both fall along the same curve and reach the plate after about 0.43 s. After that the ball stays on the plate: at 0.10 m in Adams, which is its radius, and at 0.15 m in Simscape.*
+![Figure-1. Gantt chart](images/gantt_chart.png)
 
-Both programs drop the ball along the same parabola, which shows that gravity, mass and the starting position were set up the same way. Our report concluded that the bounces also matched. Looking at the chart again, there are no bounces to compare: see [the check below](#drop-and-launch).
+*Figure-1. Gantt chart*
 
-<details>
-<summary>Each program's own plot and its 3D view at the end of the run</summary>
+### 3.2 Roles and Responsibilities (RACI Matrix)
 
-![Raw drop plots](images/ex1_raw_plots.png)
+To clarify team responsibilities and ensure accountability, a RACI matrix was utilized. This tool assigned who was Responsible, Approver, Contributor, and involved for each task.
 
-*Left: Simscape, exported to Excel; its sensor measured the position as a negative distance, so the curve runs from −1 to −0.15. Right: Adams View's PostProcessor.*
+With this structure, everyone understood their duties, communication channels, and how their work contributed to the project’s overall progress
 
-<p align="center">
-  <img src="images/ex1_end_view_simscape.png" width="49%" alt="Simscape end view">
-  <img src="images/ex1_end_view_adams.png" width="49%" alt="Adams end view">
-</p>
+![Figure-2. RACI Matrix](images/raci_matrix.png)
 
-*The ball at rest on the plate: Simscape's Mechanics Explorer (left) and Adams View (right), each in four views.*
+*Figure-2. RACI Matrix*
 
-</details>
+## Ch.4 Methodology & Modelling
 
-### 2  Projectile Motion
+For each exercise, we began by constructing detailed models of the system in both MSC Adams View and MATLAB Simscape Multibody, carefully ensuring that all physical parameters such as mass, geometry, joint constraints, and material properties were identical across both platforms
 
-![Simscape Multibody model of the launch test](images/ex2_simscape_model.png)
+### 4.1 Free Fall & Impact (Restitution)
 
-*Figure 5. The launch test in Simscape. It is the drop model with "State Targets" on the 6-DOF Joint, which start the ball at 2.50 m/s across and 4.33 m/s up. Two outputs from the joint, horizontal and vertical position, go to the Scope.*
+- This exercise explores how a steel sphere behaves as it drops from a set height (1 meter) and hits a solid steel plate.
+- To ensure a fair comparison, both simulations used the exact same parameters.  
+  **Material :** Steel,  
+  **Density (ρ) :** 7850 kg/m³  
+  **Gravity :** 9.81 m/s²  
+  **Ball Radius :** 0.1 m
 
-![Adams View model of the launch test](images/ex2_adams_model.png)
+**For MATLAB Simscape Multibody:**
 
-*Figure 6. The launch test in Adams View. The ball starts at the left end of the plate, with the initial velocity set in its properties.*
+![Figure-3](images/ex1_simscape_model.png)
 
-![Ball height against time, launch test](images/ex2_overlay.png)
+*Figure-3. MATLAB Simscape Multibody arrangement for the free-falling ball*
 
-*Figure 7. Height of the ball's centre against time (MATLAB blue, Adams View red). The red curve almost hides the blue one: both rise to about 1.10 m after 0.44 s and land back on the plate after 0.88 s. The ball starts at 0.15 m because it starts resting on the plate.*
+- Based on the Figure-3, we can see how this Simulink model, built with Simscape Multibody, handles a free-falling ball scenario:
+- **Environment Setup:** The setup starts with the basics. We’ve got a World Frame that locks in our global coordinate system. Gravity pulls straight down the Z-axis at -9.81 m/s², and Solver and Mechanism Configuration blocks take care of the simulation’s nuts and bolts.
+- **The Falling Object (Ball):** A spherical solid block labeled "Ball" represents the moving object and is connected to the world frame with the help of a 6-DOF Joint (Six Degrees of Freedom). That joint gives the ball total freedom of six degrees of movement so gravity can do its thing, and the ball falls naturally.
+- **The Ground (Base Plate):** A fixed rectangular solid labeled "Base Plate" serves as the ground. It is rigidly connected to the world frame, ensuring it remains stationary during the simulation.
+- **Collision Physics:** A Spatial Contact Force block connects the geometry of the "Ball" and the "Base Plate" (indicated by the dashed lines). The block calculates contact forces between the ball and the plate, stopping the ball from passing through and letting it bounce, depending on how we set the values of stiffness and damping.
+- **Data Visualization:** A PS-Simulink Converter and Scope are connected to the system (likely reading position data from the joint) to visualize the trajectory and impact of the ball over time.
 
-The two curves lie on top of each other, so the two ways of giving the ball its launch velocity (joint state targets in Simscape, an initial velocity in Adams) are equivalent. One correction to our report: its text says this chart shows height against horizontal distance, but it shows height against time. We never plotted the horizontal distance itself. The hand calculation gives a range of 2.21 m.
+**For MSC Adams View :**
 
-<details>
-<summary>Each program's own plot and its 3D view at the end of the run</summary>
+![Figure-4](images/ex1_adams_model.png)
 
-<p align="center">
-  <img src="images/ex2_simscape_plot.png" width="49%" alt="Simscape scope plot">
-  <img src="images/ex2_adams_plot.png" width="49%" alt="Adams PostProcessor plot">
-</p>
+*Figure-4. MSC Adams View setup for the free-falling ball*
 
-*Height against time in Simscape's Scope (left) and Adams View's PostProcessor (right).*
+- Based on Figure-4, we can see how the Adams View environment handles the same physical scenario :
+- **Model Construction :** We built the geometry directly in the 3D workspace. The "Base Plate" is locked to the ground background using a Fixed Joint, while the "Ball" is created as a rigid body positioned at the 1-meter height, leaving it free to move.
+- **Material Properties :** Just to match with MATLAB, we define new material with the density 7850 kg/m³ for both the ball and the plate. This allows Adams to automatically compute the correct mass and inertia properties based on the geometry.
+- **Collision Physics:** We applied a Contact Force (Solid-to-Solid) between the ball and the plate. The Impact function takes care of calculating restitution and damping forces when the two collide.
+- **Data Visualization:** To capture the data, we set up a Measure on the ball’s center of mass. This tracks its vertical position over time, so we get a clear trajectory curve.
+- That data lets us compare these results directly with what we see from Simscape.
 
-<p align="center">
-  <img src="images/ex2_end_view_simscape.png" width="49%" alt="Simscape end view">
-  <img src="images/ex2_end_view_adams.png" width="49%" alt="Adams end view">
-</p>
+**Simulation Results & Comparison :**
 
-*The ball after landing: Simscape (left) and Adams View (right).*
+- We ran both simulations for the same duration and plotted the vertical displacement of the ball’s center of mass over time (ball’s position over time).
+- The graphs below are the results from MATLAB Simscape Multibody and MSC Adams View.
 
-</details>
+![Figure-5](images/ex1_raw_plots.png)
 
-### 3  Friction & Inclined Plane Test (Static vs. Dynamic)
+*Figure-5. Vertical displacement vs. Time in MATLAB (Left) and MSC Adams View (Right).*
 
-Here we tested the two programs in different ways on purpose. In Simscape we fixed the plate at 17°, 20° and 22°, one run each, and watched whether the block moved. In Adams we tilted the plate slowly upwards to see at which angle the block breaks away, and also ran it at the three fixed angles.
+- The graph below overlays the results from MATLAB Simscape Multibody against the benchmark data from MSC Adams View
 
-![Simscape Multibody model of the slope test](images/ex3_simscape_model.png)
+![Figure-6](images/ex1_overlay.png)
 
-*Figure 8. The slope test in Simscape. The ball is replaced by a 0.1 m Sliding Cube. The plate's angle is set in the Rigid Transform block, and friction is switched on in the Spatial Contact Force block.*
+*Figure-6. Comparison of vertical displacement vs. Time (Simscape vs. Adams View)*
 
-![Adams View tilting run](images/ex3_adams_tilting.png)
+**Analysis of Results :**
 
-*Figure 9. Adams View at the end of the tilting run (5 s). The plate pivots on a revolute joint, and a motion tilts it up from flat. The block (red) held still until the slope reached about 16° to 17°, then started to slide.*
+- **Trajectory Agreement :** Figure-6 tells the story pretty clearly. The curves from both software packages line up almost perfectly. Both simulations show that classic parabolic drop confirming that the gravitational acceleration (9.81 m/s²) is correctly defined in both environments.
+- **Impact Verification :** The timing of the bounces matches up, and the ball reaches the same max height after every bounce. That means the contact parameters stiffness, damping, and restitution carried over smoothly from Adams’ “Impact” function to Simscape’s “Spatial Contact Force” block.
 
 <p align="center">
-  <img src="images/ex3_17deg_overlay.png" width="32%" alt="Speed at 17 degrees">
-  <img src="images/ex3_20deg_overlay.png" width="32%" alt="Speed at 20 degrees">
-  <img src="images/ex3_22deg_overlay.png" width="32%" alt="Speed at 22 degrees">
+  <img src="images/ex1_end_view_simscape.png" width="49%" alt="Figure-7, MATLAB">
+  <img src="images/ex1_end_view_adams.png" width="49%" alt="Figure-7, MSC Adams View">
 </p>
 
-*Figure 10. The block's speed against time at 17°, 20° and 22° (Adams View blue, MATLAB orange; click a chart to enlarge it). The block slides at all three angles, and the steeper the slope, the faster it goes. The Adams curve is always a little higher. At 22° the MATLAB curve goes flat after about 4.6 s.*
+*Figure-7. Visual confirmation of the impact in MATLAB (Left) and MSC Adams View (Right).*
 
-From these charts our report concluded that the block slides at every test angle, so the friction limit lies below 17°, and that Adams predicts slightly faster sliding than Simscape. The first conclusion is right. The second turns out to be mostly a matter of what was plotted.
+- **Conclusion:** The tiny differences between the two datasets prove that our Simscape Multibody model is accurate. It shows that the block-diagram approach in MATLAB yields physically equivalent results to the geometric modeling approach in MSC Adams.
 
-<details>
-<summary>Each program's own speed plots</summary>
+### 4.2 Projectile Motion
+
+- This exercise analyzes the kinematic behavior of the sphere when launched with an initial velocity at a specific angle, to see if the software really handles two-dimensional motion vectors the way it should.
+- To ensure a fair comparison, both simulations used the exact same initial conditions :  
+  **Launch Angle (θ):** 60° from horizontal direction  
+  **Initial Velocity (v₀) :** 5 m/s
+- The goal is simple to figure out how far the sphere travels horizontally (the range) and how fast it’s moving when it hits the ground.
+
+**For MATLAB Simscape Multibody:**
+
+![Figure-8](images/ex2_simscape_model.png)
+
+*Figure-8. Simscape Multibody arrangement for Projectile Motion.*
+
+- Based on Figure-8, the setup remains similar to the free-fall experiment but with a critical modification to the 6-DOF Joint to introduce the launch vector and add more :
+- **State Targets :** To simulate the launch, we modified the 6-DOF Joint parameters. Instead of starting from rest, we enabled the "State Targets" option within the 6-DOF Joint block and we calculated velocity components using trigonometry because the 6-DOF Joint block in Simscape defines motion using the Cartesian Coordinate System (X, Y, Z). So the…
+
+  Velocity (x) = 5 x cos (60) = 2.50 m/s  
+  Velocity (z) = 5 x sin (60) = 4.33 m/s
+
+- **Priority Configuration :** These velocity targets were set to "High Priority" to force the solver to begin the simulation with exactly these kinematic conditions.
+- **Sensing:** We added an output to the Joint Sensor to track position on the X-axis (Range) in addition to the Z-axis (Height).
+
+**For MSC Adams View:**
+
+![Figure-9](images/ex2_adams_model.png)
+
+*Figure-9. MSC Adams View setup for Projectile Motion*
+
+Based on Figure-9, we configured the projectile motion by directly modifying the rigid body properties of the "Ball".
+
+**Simulation Results & Comparison :**
+
+The graph below are the results from MATLAB Simscape Multibody and MSC Adams View.
 
 <p align="center">
-  <img src="images/ex3_17deg_simscape.png" width="49%" alt="Simscape 17 degrees">
-  <img src="images/ex3_17deg_adams.png" width="49%" alt="Adams 17 degrees">
+  <img src="images/ex2_simscape_plot.png" width="49%" alt="Figure-10, MATLAB">
+  <img src="images/ex2_adams_plot.png" width="49%" alt="Figure-10, MSC Adams View">
 </p>
 
-*17°: Simscape (left, exported to Excel) and Adams View (right). Both programs counted speed down the slope as negative.*
+*Figure-10. Graph of Position vs Time in MATLAB (Left) and MSC Adams View (Right).*
 
-![20 degrees, both programs](images/ex3_20deg_plots.png)
+The graph below overlays the results from MATLAB Simscape Multibody against the benchmark data from MSC Adams View.
 
-*20°: Simscape (left) and Adams View (right).*
+![Figure-11](images/ex2_overlay.png)
+
+*Figure-11. Trajectory Comparison (Simscape vs. Adams View)*
+
+**Analysis of Results :**
+
+- We plotted the vertical position (Z) against the horizontal position (X) to visualize the projectile's physical path through the air.
+- **Trajectory Analysis:** As shown in Figure-11, both softwares provide an identical parabolic arc. The ball reaches the same max. height and lands at the same X-distance (Range), confirming that the velocity vector decomposition was handled correctly in both tools.
+- **Impact Verification :** The total horizontal distance the "Range" matches in both platforms. When the ball hits the plate at an angle, the simulations show the same rebound pattern.
 
 <p align="center">
-  <img src="images/ex3_22deg_simscape.png" width="49%" alt="Simscape 22 degrees">
-  <img src="images/ex3_22deg_adams.png" width="49%" alt="Adams 22 degrees">
+  <img src="images/ex2_end_view_simscape.png" width="49%" alt="Figure-12, MATLAB">
+  <img src="images/ex2_end_view_adams.png" width="49%" alt="Figure-12, MSC Adams View">
 </p>
 
-*22°: Simscape (left), flat from about 4.6 s, and Adams View (right).*
+*Figure-12. Visual confirmation of the impact in MATLAB (Left) and MSC Adams View (Right).*
 
-</details>
+- **Conclusion :** These matching results confirm the Simscape Multibody model gets 2D kinematics right. Setting "State Targets" in the 6-DOF Joint block is physically equivalent to defining rigid body initial velocities in MSC Adams. Both approaches predict projectile motion accurately.
 
-## Checking against the hand calculation
+### 4.3 Friction & Inclined Plane Test (Static vs. Dynamic)
 
-*This section is my re-analysis, done after the project.*
+- In this final exercise, we investigated the static friction limit (the "Angle of Repose"). The goal was to determine the precise angle at which a block resting on a surface begins to slip due to gravity overcoming static friction.
+- **Methodological Comparison :** Unlike the previous exercises where the setup was identical, here we used two different testing approaches to validate the same physical property:  
+  **In MATLAB :** A **"Static"** approach (Discrete testing at fixed angles 17°, 20° and 22°.  
+  **In Adams view :** A **"Dynamic"** approach (slowly tilting the base from 0° up to 22°).
+- To ensure a fair comparison, both simulations used the exact same parameters…  
+  **Material :** Steel,  
+  **Density (ρ) :** 7850 kg/m³  
+  **Base plate :** 10.0 x 1.0 x 0.1 m  
+  **Sliding Cube :** 0.1 x 0.1 x 0.1 m  
+  **Friction** (Static & Dynamic) : 0.3
 
-Our report compared the two programs with each other. For this page I compared both with theory. The simulation files and exported data were not kept, so I read the curves back off the report's charts, pixel column by pixel column, converting each position into a value with two gridlines of known value on each axis. One pixel is about 3 mm on the height charts and between 0.001 and 0.016 m/s on the speed charts. In total I read 377 points.
+**For MATLAB Simscape Multibody :**
 
-### Drop and launch
+![Figure-13](images/ex3_simscape_model.png)
 
-![Both programs against the hand calculation](figures/fall_and_projectile.svg)
+*Figure-13. Simscape Multibody arrangement for the Static Inclined Plane test*
 
-*Figure 11. Height of the ball's centre read back off our charts (dots; Adams View blue, Simscape orange), against the hand calculation (black line). The dotted grey curve shows what a bounce would look like with a coefficient of restitution of 0.5. The gap in the Adams drop data around 0.8 s is where the Student Edition watermark hides the curve in Adams's own plot.*
+- Figure 13 shows the Simscape Multibody setup we used for the Static Inclined Plane test. Here’s how we adapted the block diagram for these static experiments:
+- **Geometry Replacement:** We swapped the previous "Ball" component for a "Sliding Cube", a solid block (measuring 0.1 x 0.1 x 0.1 meters). The 6-DOF Joint connects this cube to the World Frame, so the cube can move freely as long as the forces let it.
+- **Setting the Incline (Static Angle):** To set the incline, we didn’t use any dynamic tilting as you’d find in Adams. Instead, we used a Rigid Transform block attached to the “Base Plate.” For each test, we manually adjusted the Rotation parameter in this block by 17°, 20°, or 22° around the Z-axis to create a fixed slope.
+- **Contact & Friction:** A Spatial Contact Force block connects the “Sliding Cube” to the “Base Plate.” And also, we turned on the ‘friction’ setting in this block and entered the static coefficient (μs), so the simulation accurately models the resistive force against gravity.
+- **Pass/Fail Detection:** A Scope is connected to the joint's sensor to monitor position. This allows us to visually verify if the block remains at 0 velocity (Static Equilibrium) or accelerates down the slope (Sliding) for each specific angle.
 
-| | Hand calculation | Adams View | Simscape |
-|---|---|---|---|
-| **Drop:** release height of the ball's centre | 1.00 m | 1.00 m | 0.99 m |
-| Height where the ball comes to rest | | 0.10 m | 0.15 m |
-| Fall before touching the plate | | 0.90 m | 0.85 m |
-| Time to first contact, √(2h/g) with each model's own fall | | 0.429 s | 0.415 s |
-| Gravity fitted to the falling part | 9.81 m/s² | 9.7 ± 0.2 m/s² | 9.8 ± 0.2 m/s² |
-| Highest rise after the impact | 0.23 m if e = 0.5 | none | 0.01 m |
-| **Launch:** gravity fitted to the flight | 9.81 m/s² | 9.85 m/s² | 9.80 m/s² |
-| Vertical launch speed, fitted | 4.33 m/s | 4.36 m/s | 4.32 m/s |
-| Time to the top | 0.441 s | 0.442 s | 0.440 s |
-| Rise above the launch point | 0.956 m | 0.963 m | 0.951 m |
-| Back at launch height | 0.883 s | 0.885 s | 0.881 s |
-| Horizontal range | 2.21 m | not plotted | not plotted |
+**For MSC Adams View :**
 
-What this tells us:
+![Figure-14](images/ex3_adams_tilting.png)
 
-- **Both programs fall and fly exactly as the hand calculation says**, within the 1 % or so that reading a chart allows. Gravity, mass and launch velocity were set up correctly in both.
-- **Neither ball really bounces.** A steel ball dropped onto a thick steel plate bounces back a good part of the way. Even with a modest coefficient of restitution of 0.5, it would rise about 0.23 m. In Adams the ball sinks a few millimetres into the plate and stops dead; in Simscape it hops about 1 cm and stops. So the contact settings (stiffness and damping) absorbed almost all the energy of the impact in both programs. Our report says the bounces match in timing and height, but there were no bounces to compare, so restitution was never really tested.
-- **The two drop models were not quite the same.** In both programs the ball's centre started 1.0 m up, but it came to rest at 0.10 m in Adams (its radius, so the plate's top face is at zero) and at 0.15 m in Simscape. The extra 0.05 m is half the plate's thickness, so the Simscape plate was most likely positioned by its centre rather than its top face. The Simscape ball therefore fell 0.85 m instead of 0.90 m and reached the plate 14 ms earlier. That is too small to see on the chart, but it is a difference between two models that were meant to be identical.
+*Figure-14. Dynamic tilting simulation in MSC Adams View.*
 
-### Slope
+Based on Figure-14, we set up a dynamic experiment to find the exact slipping point.
 
-A block on a slope starts to slide once the slope's pull, mg sin θ, beats the largest friction force the surface can give, μ mg cos θ, that is when tan θ > μ. With μ = 0.3 that happens at **θ = arctan 0.3 = 16.7°**. This fits the Adams tilting run (still at 16°, sliding just past 17°) and explains why the block slid at all three test angles. Once it slides, it accelerates at a = g (sin θ − μ cos θ).
+**Mechanism :** We fixed the Base Plate to the ground using a Revolute Joint, then applied a rotational motion driver to slowly tilt the plate from horizontal (0°) upwards.
 
-![Accelerations and implied friction coefficients](figures/friction_check.svg)
+**Visual Observation :** As the simulation played, the block remained "stuck" to the surface as it tilted. Precisely when the inclination passed 17° the block broke static equilibrium and began sliding on the base plate.
 
-*Figure 12. Left: the slope of each program's speed curve (a straight-line fit), against the hand calculation for the acceleration down the slope (solid line) and its horizontal part (dashed). Adams sits on the solid line and Simscape on the dashed one. Right: the friction coefficient each run implies. Read as horizontal speed, the three Simscape runs agree with each other and with the 0.3 we entered. Read as speed along the slope, they would need a friction coefficient that grows with the angle.*
+1. **At 17° :** In Figure-13, the graphs below are the results of Velocity vs Time at 17° from MATLAB Simscape Multibody and MSC Adams View.
 
-| Angle | Hand calculation, along the slope | Its horizontal part (× cos θ) | Adams View | Simscape | Simscape ÷ Adams | cos θ |
-|---|---|---|---|---|---|---|
-| 17° | 0.054 m/s² | 0.051 m/s² | 0.054 m/s² | 0.057 m/s² | 1.07 | 0.96 |
-| 20° | 0.590 m/s² | 0.554 m/s² | 0.589 m/s² | 0.564 m/s² | 0.96 | 0.94 |
-| 22° | 0.946 m/s² | 0.877 m/s² | 0.947 m/s² | 0.891 m/s² | 0.94 | 0.93 |
+<p align="center">
+  <img src="images/ex3_17deg_simscape.png" width="49%" alt="Figure-15, MATLAB">
+  <img src="images/ex3_17deg_adams.png" width="49%" alt="Figure-15, MSC Adams View">
+</p>
 
-Adams matches the hand calculation to within 0.2 % at every angle. Simscape is 4 to 6 % lower at 20° and 22°, which is the difference our report noticed. Three clues suggest that this is not a difference in physics but a difference in what was plotted:
+*Figure-15 : Graph of Velocity vs Time (17°) in MATLAB (Left) and MSC Adams View (Right).*
 
-1. **The ratio is close to cos θ.** At 20° and 22°, Simscape ÷ Adams is 0.96 and 0.94, close to cos θ (0.94 and 0.93). That is what you get when you compare the horizontal part of a speed with the full speed.
-2. **Only the horizontal reading gives a consistent friction coefficient.** Working back from each slope, the Adams runs imply μ between 0.2999 and 0.3001. Read as horizontal speed, the Simscape runs imply 0.2983 to 0.2993 at all three angles. Read as speed along the slope, they would need μ to rise from 0.2996 to 0.3060 as the slope gets steeper, which a fixed friction coefficient cannot do (Figure 12, right).
-3. **The flat end of the 22° curve.** The Simscape speed stops rising at 4.56 s and stays at 4.04 m/s. A block that slides off the end of the plate is in free flight, and in free flight only the horizontal part of its speed stays constant: its speed along the slope would rise even faster. On the horizontal reading, the block has slid 10.0 m when the curve goes flat, the full length of the plate (the hand calculation gives 4.59 s for a block starting at the top end).
+Figure-16, the graph below overlays the results from MATLAB Simscape Multibody against the benchmark
 
-So, compared like for like, both programs agree with the hand calculation. Adams is within 0.2 %. Simscape is within about 2 %: it slides slightly faster, as if μ were 0.298 instead of 0.300, and its curves are slightly jagged, which suggests that the contact force flickers a little as the block slides. At 17° the Simscape difference looks bigger, +12 %. That is only because 17° is so close to the slip angle: there, a 0.2 % change in friction changes the acceleration by 10 %.
+![Figure-16](images/ex3_17deg_overlay.png)
 
-I cannot prove this without the model files, which were not kept. Re-exporting Simscape's velocity along the plate's direction would settle it.
+*Figure-16. Trajectory Comparison (MATLAB vs. Adams View)*
 
-One more detail: at 17° the Adams curve jumps to about 0.06 m/s in the first tenth of a second and only then follows the expected slope. Contact friction in multibody programs is usually blended in over a small range of sliding speed (Simscape calls it the critical velocity, Adams the stiction transition velocity), so a block can slip a little before full friction takes hold. That is the most likely cause, but I did not check the Adams setting.
+2. **At 20° :** In Figure-15, the graphs below are the results of Velocity vs Time in 20° from MATLAB Simscape Multibody and MSC Adams View
 
-## Benchmark Trade-off Matrix
+![Figure-17](images/ex3_20deg_plots.png)
 
-At the end of the project we scored both programs on nine criteria, based on our experience with these three problems:
+*Figure-17: Graph of Velocity vs Time (20°) in MATLAB (Left) and MSC Adams View (Right)*
 
-| Criterion | Adams View | Why | Simscape Multibody | Why |
-|---|---|---|---|---|
-| Accuracy | 5/5 | Industry-grade solver, stable and repeatable | 5/5 | Robust numerical solvers, validated physical libraries |
-| Usability and interface | 4/5 | The CAD-like approach makes spatial modelling intuitive | 3/5 | Block diagrams are well organised, but 3D relationships are harder to picture |
-| Contact mechanics | 5/5 | Dedicated IMPACT function; GSTIFF and WSTIFF handle stiff equations | 4/5 | Spatial Contact Force needs tuning; occasional numerical jitter |
-| Control system integration | 3/5 | Little built-in control logic; needs external interfaces | 5/5 | Native Simulink integration: PID and state-space control are easy to add |
-| Computational speed | 4/5 | Efficient solvers, reasonable run times | 4/5 | Adaptive variable-step solvers, comparable performance |
-| 3D visualisation and geometry | 5/5 | Native 3D CAD environment | 3/5 | Basic 3D view; the focus is on signal flow |
-| Friction and advanced contact | 5/5 | Static and dynamic friction in a dedicated formulation | 4/5 | Friction is modelled but needs parameter tuning |
-| Mechatronics and system design | 5/5 | Mechanically focused; control needs separate tools | 5/5 | The whole system in one model: plant, controller, hardware-in-the-loop |
-| Mechanical analysis and dynamics | 5/5 | Industry standard for suspensions, landing gear, engines | 4/5 | Capable, but less specialised for production validation |
+In Figure- 18, the graph below overlays the results from MATLAB Simscape Multibody against the benchmark data from MSC Adams View:
 
-Our recommendation:
+![Figure-18](images/ex3_20deg_overlay.png)
 
-- **For purely mechanical analysis, use Adams View.** Its contact handling, its solvers for stiff problems and its geometric interface make it the better tool when contact and kinematic precision matter most.
-- **For mechatronics and control design, use Simscape Multibody.** When the mechanism has to work with a control algorithm, as in robotics or active suspension, having plant and controller in one Simulink model is a real advantage.
+*Figure-18. Trajectory Comparison (MATLAB vs. Adams View)*
 
-Looking back, two things about this table deserve a comment. The scores are our judgement after one project, not measurements: the two speed scores, for example, were never timed. And Adams's 5/5 for mechatronics contradicts its own justification; 3/5, the same as for control integration, would be consistent. It does not change the recommendation.
+3. **At 22° :** In Figure- 19, the graphs below are the results of Velocity vs Time in 22° from MATLAB Simscape Multibody and MSC Adams View.
 
-## Project Planning
+<p align="center">
+  <img src="images/ex3_22deg_simscape.png" width="49%" alt="Figure-19, MATLAB">
+  <img src="images/ex3_22deg_adams.png" width="49%" alt="Figure-19, MSC Adams View">
+</p>
 
-We ran the project over 16 weeks in a plan–do–check–act cycle. The first four weeks went to planning, learning the two programs and reading earlier comparisons. Weeks 4 to 11 were for modelling and benchmarking each problem in both programs, weeks 7 to 14 for checking, and weeks 12 to 16 for the report, the poster and the defence.
+*Figure-19 : Graph of Velocity vs Time (22°) in MATLAB (Left) and MSC Adams View (Right)*
 
-![Project charter](images/project_charter.png)
+In Figure- 20, the graph below overlays the results from MATLAB Simscape Multibody against the benchmark data from MSC Adams View.
 
-*Figure 13. Our project charter, from the A0 poster: subject, customer, problems to solve, conditions for success, and the actions in each phase.*
+![Figure-20](images/ex3_22deg_overlay.png)
 
-![Gantt chart](images/gantt_chart.png)
+*Figure-20. Trajectory Comparison (MATLAB vs. Adams View)*
 
-*Figure 14. Schedule, 15 October 2025 to 30 January 2026.*
+**Analysis of Results :**
 
-![RACI matrix](images/raci_matrix.png)
+**Finding the Slipping Point :** We tested the block at angles of 17°, 20°, and 22°. In every case, the block immediately started to slide down. This confirms that the friction "limit" is definitely lower than 17°. This matches our earlier test where we found the block stays still until it reaches 16°.
 
-*Figure 15. The planned split of tasks (R = responsible, A = approver, C = contributor, I = informed).*
+**Comparing the Software (Adams vs. MATLAB) :** Both programs correctly showed that as the ramp gets steeper, the block slides faster. However, there was a small difference in the results: **Adams View :** Predicted that the block would slide slightly faster and further. **MATLAB :** Predicted slightly slower movement compared to Adams.
 
-## Corrections to the submitted report
+## Ch. 5 Benchmark
 
-| Our report | This page |
-|---|---|
-| The bounces match in timing and height | Neither model bounces, so restitution was not tested |
-| The two drop models are identical | The ball fell 0.90 m in Adams and 0.85 m in Simscape before reaching the plate |
-| The launch chart shows height against horizontal distance | It shows height against time; the 2.21 m range comes from the hand calculation |
-| Adams predicts slightly faster sliding | Most likely the programs plotted different quantities; compared like for like, both match theory |
-| Both programs agree with the analytical solutions | Right, but the report did not show the calculations. They are here now |
-| Adams scores 5/5 for mechatronics | This contradicts its own justification; 3/5 would be consistent |
+### 5.1 MATLAB Simscape Multibody
 
-## Limits of the comparison
+**Pros :**
 
-- **Chart reading.** One pixel is about 3 mm on the height charts and 0.001 to 0.016 m/s on the speed charts. The fitted slopes and launch values are good to about 1 %. The fitted gravity from the drop is good to about ±0.2 m/s², because the fall covers only a few pixel columns of a steep curve.
-- **The horizontal-speed explanation is an inference.** It rests on three independent clues and fits all of them, but proving it would need the model files. One thing points the other way: in the screenshot of the Simscape model (Figure 8), the cube's 6-DOF Joint hangs from the tilted plate frame, and a joint normally reports position and velocity in that base frame, which would give the speed along the slope. But the Scope in that screenshot is not connected to any signal, so the curves we plotted must have come from a signal the screenshot does not show.
-- **Contact settings.** The report did not record the stiffness and damping used in either program's contact model, so I cannot say exactly why the impacts were so heavily damped.
+- Integrated directly with MATLAB/Simulink, ideal for mechatronics, robotics, and control co‑design.
+- Block-diagram modeling makes system structure and signal flow easy to understand and modify.
+- Reuses robust MATLAB ODE solvers (ode45, ode15s), giving accurate results for both smooth and stiff systems.
+- Good ecosystem for multi‑physics modeling (can combine with other Simscape domains such as electrical or thermal).
 
-## Tutorial
+**Cons :**
 
-Chapter 7 of our report is a step-by-step tutorial for beginners. In short:
+- 3D geometric visualization is less detailed and less CAD‑like than Adams, so complex mechanisms are harder to inspect visually.
+- Contact and friction models may require more parameter tuning to avoid numerical noise compared with Adams’ IMPACT formulation.
+- For very large, purely mechanical assemblies, Adams is often preferred by industry as the more specialized tool
 
-**MATLAB with Simscape Multibody**
-1. Create a MathWorks account with your university e-mail. Many universities have a campus-wide licence.
-2. Run the installer and tick MATLAB, Simulink, Simscape and Simscape Multibody. Simscape alone does not include the 3D multibody blocks.
-3. Type `simulink` in the Command Window, open a Blank Model, and add blocks from the Library Browser.
-4. Set the solver in Model Settings (Ctrl+E) before you build. A variable-step solver such as ode45 is fine for smooth motion; use ode15s for stiff contact problems.
-5. A first test model: a Sine Wave block into a Scope. Run it and open the Scope.
+### 5.2 ADAMS VIEW
 
-**Adams View**
-1. Get the Student Edition. We downloaded ours from Hexagon's student portal, which no longer offers it now that Adams has moved to Cadence; ask your university's software service or check Cadence's site for the current version. Install Adams View, Adams Solver and the Adams PostProcessor.
-2. Create a new model and choose its name, gravity and units, for example MMKS (mm, kg, N, s, degrees).
-3. Build the parts from the Bodies tab, choose which body is the ground, and give the parts a material, so that their mass and inertia are right.
-4. Add joints, contacts, forces and motions from the Connectors, Forces and Motions tabs.
-5. Run a simulation, play the animation, and plot measures (positions, velocities, contact forces) in the PostProcessor.
+**Pros :**
 
-## References
+- Very strong for detailed mechanical analysis, especially contact, friction, and flexible bodies.
+- CAD-like 3D interface makes geometry creation and visualization intuitive for mechanical engineers.
+- Specialized stiff solvers (GSTIFF, WSTIFF) handle difficult impact and DAE problems robustly.
+- Widely adopted in automotive and aerospace for suspension, landing gear, and mechanism studies (high industrial credibility).
 
-1. MathWorks, *Simscape Multibody documentation*: [Spatial Contact Force block](https://www.mathworks.com/help/sm/ref/spatialcontactforce.html) (contact and friction law, critical velocity).
-2. Cadence, [Adams Suite for Multibody Dynamics Simulation](https://www.cadence.com/en_US/home/resources/product-briefs/adams-pb.html), product brief. Adams came to Cadence with Hexagon's design and engineering business ([sale announced in September 2025](https://hexagon.com/about/news-media/press-releases/2388244/hexagon-agrees-sale-of-design-engineering-business-to-cadence-for-2-7bn-eur)).
-3. MSC Software, *Adams Tutorial Kit for Mechanical Engineering Courses*, 3rd edition.
-4. C. Chávez-Olivares, E. Rubio and C. Guzmán, "Study of dynamic simulators with ADAMS and Matlab/Simulink for control systems", *Revista Internacional de Métodos Numéricos para Cálculo y Diseño en Ingeniería*, 38(2), 2022. [doi:10.23967/j.rimni.2022.04.001](https://doi.org/10.23967/j.rimni.2022.04.001)
-5. R. J. Pulles, [*Controller design for ADAMS models using Matlab/SIMULINK interaction*](https://pure.tue.nl/ws/files/4339937/614916.pdf), DCT report 2003.029, Eindhoven University of Technology, 2003.
-6. K. Li, [*Multibody dynamic simulation with Simscape: methods and examples*](https://webthesis.biblio.polito.it/17488/), master's thesis, Politecnico di Torino, 2021.
-7. F. P. Beer, E. R. Johnston and P. J. Cornwell, *Vector Mechanics for Engineers: Dynamics*, McGraw-Hill: projectile motion, dry friction and the coefficient of restitution.
+**Cons :**
 
----
+- Limited native support for control-system design and co‑simulation with ECUs; needs external tools.
+- The learning curve can be steep for students unfamiliar with CAE workflows and solver settings.
+- Less convenient for integrated multi‑domain or mechatronic models (mechanics + electronics + control).
 
-*Team project by Nirav Prajapati, Ashikur Rahaman, Patrick Jones Rajabarlow and Dhiman Chandra Sarker, supervised by Mr Tarik Sadat at INSA Hauts-de-France. The section "Checking against the hand calculation", the figures 1, 11 and 12 and this write-up were added later by Ashikur Rahaman.*
+### Trade of Matrix
+
+Major necessity for a multibody dynamics software has been categorized and evaluated based on project usage experience with justifications.
+
+| Evaluation Category | Adams Score | Adams Justification | MATLAB Score | MATLAB Justification |
+|---|:---:|---|:---:|---|
+| 1. Accuracy | 5/5 | Proven, industry‑grade multibody solver that delivers stable and repeatable results for complex mechanical systems | 5/5 | Accurate multi‑domain simulations built on robust numerical solvers and validated physical libraries |
+| 2. Usability & Interface | 4/5 | CAD-like geometric approach intuitive for spatial modeling | 3/5 | Block-diagram logic organized but less intuitive for 3D spatial relationships |
+| 3. Contact Mechanics | 5/5 | IMPACT function specialized; GSTIFF/WSTIFF solvers handle stiff DAEs | 4/5 | Spatial Contact Force requires tuning; occasional numerical jitter |
+| 4. Control System Integration | 3/5 | Limited built-in control logic; requires external interfaces | 5/5 | Native Simulink integration; seamless PID, state-space control |
+| 5. Computational Speed | 4/5 | Efficient solvers; reasonable simulation time | 4/5 | Variable-step ODE solvers adaptive; comparable performance |
+| 6. 3D Visualization & Geometry | 5/5 | Native 3D CAD environment; real-time rendering | 3/5 | Basic 3D visualization; focuses on signal flow |
+| 7. Friction & Advanced Contact | 5/5 | Static/dynamic friction handled by specialized formulation | 4/5 | Friction modeled but requires parameter tuning |
+| 8. Mechatronics & System Design | 5/5 | Mechanical focused; requires separate tools for control | 5/5 | Full system modeling: plant + controllers + hardware-in-loop |
+| 9. Mechanical Analysis & Dynamics | 5/5 | Industry standard for suspension, landing gear, engine | 4/5 | Capable but less specialized for production validation |
+
+## Ch. 6 Conclusion
+
+The comparative analysis of MSC Adams View and MathWorks Simscape Multibody across three fundamental exercises impact dynamics, friction dynamics, and projectile motion has revealed distinct advantages and limitations for each platform.
+
+- **Accuracy :** Both tools demonstrated high accuracy when benchmarked against theoretical analytical solutions. In the Projectile Motion exercise, both solvers produced trajectories nearly identical to the theoretical parabola. However, in Impact Dynamics, Adams View's default `IMPACT` function provided slightly more stable contact force results compared to Simscape's `Spatial Contact Force`, which required careful tuning of stiffness and damping parameters to avoid numerical jitter.
+- **Usability & Workflow:** Adams View excels in geometric visualization and contact setup. The CAD-like interface allows for intuitive definition of 3D geometry and contact pairs (e.g., Sphere-to-Plane). Conversely, Simscape Multibody relies on a block-diagram approach, which, while less intuitive for visualizing 3D spatial relationships initially, offers superior organization for system logic and signal flow.
+- **Recommendations:** **For Pure Mechanical Analysis:** MSC Adams View is recommended. Its robust solvers (GSTIFF/WSTIFF) and intuitive geometric interface make it the superior choice for complex mechanical assemblies where contact mechanics and kinematic precision are the primary concerns. **For Mechatronics & Control Design :** MathWorks Simscape Multibody is recommended. Its seamless integration with Simulink makes it ideal for projects where the mechanical plant must interact with complex control algorithms (e.g., robotics, active suspension), allowing for unified Model-Based Design.
+
+In summary, while both software packages are capable of solving standard multibody dynamics problems, the choice between them should be driven by the specific engineering context: Adams for high-fidelity mechanical verification, and Simscape for system-level design and control integration.
+
+## Ch. 7 Tutorial
+
+### 7.1 Tutorial for MATLAB
+
+Here is a step-by-step tutorial for getting started with MATLAB, specifically focused on setting you up for modeling work (typically done using the Simulink extension).
+
+**Phase 1 : Installation and Setup:** Before you can model, you need to ensure you have the right "toolboxes" installed. MATLAB is the base language, but Simulink and Simscape are the engines used for physical modeling.
+
+**1. Create a MathWorks Account:** Go to the MathWorks website and create an account using your email (For our university you can direcly go to website - https://fr.mathworks.com/academia/tah-portal/universite-polytechnique-hauts-de-france-31159100.html)
+
+**Creating a MATLAB account :**
+
+- Create a MathWorks account using your university email address: http://mathworks.com/account
+- Enter the requested information on this page to get validation E-mail :
+- When you create your account, a validation email is sent to our university Email address.
+- After validating the address and when prompted, enter the provided activation key (see top of page).
+- Go to the following page: http://mathworks.com/downloads/web_downloads/select_release
+
+**2. Download the Installer :** Log in and download the installer for your operating system (Windows, Mac, or Linux).
+
+**3. Run the Installer:** Launch the executable. You will be asked to log in again to verify your license.
+
+**4. Select Products (Crucial Step) :** You will see a long list of products. Do not just click "Next." For modelling, you must check the following:
+
+- MATLAB (Required)
+- Simulink (Required for block-diagram modeling)
+- Simscape (Required for physical systems like mechanics or fluids).
+
+**5. Finish Installation :** Click "Install" and wait. This can take some time as the software is large.
+
+- For any help regarding MATLAB, you can go through this web page : https://fr.mathworks.com/help/install/install-products.html
+
+![Figure-21](images/fig21_matlab_help.png)
+
+*Figure-21. MATLAB help page*
+
+**Phase 2: The MATLAB Interface :** Once installed, open MATLAB. The interface can be intimidating, but you only need to focus on three main areas to start.
+
+- The Command Window (Center): This is where you type direct commands (like a calculator) or launch tools.
+- 2. The Current Folder : This shows your files. Tip: Always create a specific folder for your project on your computer and navigate to it here before you start working.
+- 3. The Workspace (Left): This stores your variables. If you define mass = 5 in the command window, it will appear here.
+
+![Figure-22](images/fig22_matlab_interface.png)
+
+*Figure-22. The MATLAB Interface*
+
+**Phase 3: Launching the Modeling Environment (Simulink) :** While you can write code in MATLAB, "modeling" usually happens in Simulink.
+
+1. **Open Simulink:** In the MATLAB "Home" tab, look for the Simulink button, or simply type simulink in the Command Window and press Enter. (See Figure. -22)
+2. **Create a Blank Model:** On the Simulink Start Page, click "Blank Model." This opens a white canvas where you will build your system. (See Figure. -22)
+3. **Open the Library Browser:** In the new model window, click the Library Browser icon (looks like four squares) in the toolbar. This contains all the blocks you will use (e.g., Integrators, Scopes).
+
+![Figure-23](images/fig23_simulink_location.png)
+
+*Figure-23. Simulink location in MATLAB INTERFACE*
+
+![Figure-24](images/fig24_simulink_interface.png)
+
+*Figure-24. The MATLAB Simulink Interface*
+
+**Phase 4: Preparing Your Model Settings :** Before dragging and dropping blocks, you should configure the "solver." This tells MATLAB how to calculate the math behind your model.
+
+1. **Open Model Settings :** Press Ctrl + E (or go to the Modeling tab > Model Settings).
+
+![Figure-25](images/fig25_configuration_parameters.png)
+
+*Figure-25. Configuration parameter Window*
+
+2. **Select Solver Type :**
+   - **Variable-step:** Good for general simulation (default).
+   - **Fixed-step:** Required if you are simulating for real-time hardware or need precise time steps (common in engineering benchmarks).
+3. **Set Stop Time :** Determine how long the simulation should run (e.g., 10.0 seconds).
+
+**Phase 5 : Building a Simple Test Model :** To ensure everything is working…
+
+- From the Library Browser, find Sources and drag a Sine Wave block onto your canvas.
+
+![Figure-26](images/fig26_library_browser.png)
+
+*Figure-26. Simulink Workspace Window*
+
+- Find Sinks and drag a Scope block onto the canvas.
+- Connect the output arrow of the Sine Wave to the input arrow of the Scope.
+
+![Figure-27](images/fig27_workspace.png)
+
+*Figure-27. Simulink Workspace Window*
+
+- Click the green Run button at the top.
+- Double-click the Scope block to see the generated wave.
+
+![Figure-28](images/fig28_sine_output.png)
+
+![Figure-28, scope](images/fig28_scope.png)
+
+*Figure-28. Simulation output showing the generated sine wave signal.*
+
+This concludes the basic setup for the Simulink model.
+
+### 7.2 Tutorial for MSC Adams View
+
+Here is a step-by-step tutorial for getting started with MSC Adams (Adams View) :
+
+**Phase 1 : Installation and Setup:** Unlike MATLAB, Adams is part of the Hexagon (formerly MSC Software) suite. You need to ensure you have the "View" module active.
+
+1. **Create an MSC Account:** Go to the Hexagon/MSC Software academic portal and create an account using your university email, and enter your details to wait for the download link from Adams View. https://hexagon.com/products/product-groups/computer-aided-engineering-software/adams
+2. **Download the Installer :** Look for "Adams Student Edition" or the standard "MSC Adams" installer provided by your institution.
+3. **Run the Installer:** Launch the executable.
+4. **Select Products:** When prompted to select modules, ensure the following are checked:
+   - Adams View (The core interface for building models).
+   - Adams Solver (The engine that calculates the physics).
+   - Adams PostProcessor (Required for plotting graphs and analyzing results).
+5. **Finish Installation :** Click "Install." Note that you may need to point the installer to your university’s License Server.
+
+**Phase 2: The Adams View Interface:** Once installed, open Adams View. The interface is more graphical than MATLAB.
+
+1. **Title bar** – The very top Windows bar showing “Adams View Adams 2025.1 SE” and the standard window buttons.
+2. **Menu bar** – The text menu directly under the title bar (File, Edit, View, Settings, Tools).
+3. **Ribbon (tool ribbon)** – The band of tabbed tool panels (Bodies, Connectors, Motions, Forces, Elements, Design Exploration, Plugins, Machinery, Simulation, Results) with icon groups such as Solids, Flexible Bodies, Construction, Booleans, Features.
+4. **Model Browser** – The left-side panel with MODEL_1 and the folders Bodies, Forces, Materials and the tabs Browse, Groups, Filters.
+5. **Graphics / Modeling window** – The large central blue area where the model and grid are displayed (your graduation-cap sketch and gravity marker).
+6. **View triad** – The small XYZ axis symbol at the lower-left corner of the graphics window that indicates the global coordinate directions.
+7. **Search box / Command box** – The small text box labeled “Search” at the bottom of the Model Browser for finding database objects.
+8. **Message / Prompt area** – The narrow strip just above the Windows taskbar that shows prompts such as “Select; Clear the select list.”
+9. **Status toolbar / View controls** – The row of small buttons and indicators at the lower-right (view controls, play/stop, grid, and icon toggles).
+
+![Figure-29](images/fig29_adams_interface.png)
+
+*Figure-29. The Adams View Interface*
+
+**Phase 3: Preparing Your Model Environment:** Compared with MATLAB, Adams/View offers a more intuitive, model‑focused environment for building mechanisms and systems. Instead of writing extensive code, you mainly work through graphical tools and a consistent sequence of operations, which makes learning and using the software more approachable for beginners.
+
+For any model in Adams View, you typically follow a few common steps.
+
+**Step 1: Create a New Adams database**
+
+- Click on Create a New Model.
+- For the Model name, change it to the name of your model (e.g., Model_1)
+- For the Gravity, choose Earth Normal (-Global Y).
+- For the Units, set it to MMKS - mm,kg,N,s,deg. (or MKS if you work with meter units instead of millimeters)
+- From the Working Directory, select the Drive Location where you want to save your data/file
+- Then click OK.
+
+<p align="center">
+  <img src="images/fig30_setup_a.png" width="49%" alt="Figure-30">
+  <img src="images/fig30_setup_b.png" width="49%" alt="Figure-30">
+</p>
+
+*Figure-30. Basic Set-up for Adams View*
+
+**Step 2: Model the Parts (Bodies)**
+
+Once the database is created, the next task is to build the physical components of your system. Use the tools in the Bodies ribbon (or import CAD geometry) to define each part of the mechanism.
+
+- Create the main rigid bodies that represent your system (for example, ball, block, ramp, plate, ground support).
+- Choose appropriate solid shapes (box, cylinder, sphere, extrusion) or import existing geometry, then scale them to match your intended dimensions.
+- Position each body in the graphics window so that the initial layout matches the physical situation you want to study.
+- Define which body will act as ground (fixed reference) and keep all other parts as moving bodies.
+- Assign material or density values when mass and inertia must be realistic for your simulation.
+
+![Figure-31](images/fig31_parts.png)
+
+*Figure-31. The Adams View Parts Modelling*
+
+**Step 3: Define Connections, Forces, Loads, and Design Variables**
+
+After creating the parts, the next step is to describe how they interact and how the model will be driven.
+
+- Add joints and constraints (for example, revolute, translational, fixed) between bodies and ground so each part moves only in the allowed directions.
+- Create contact definitions where bodies touch (ball–ramp, ball–plate, block–plane) and specify basic stiffness, damping, and friction values.
+- Apply key forces or motions such as gravity overrides, actuators, springs, or prescribed joint motions when needed.
+- Introduce simple design variables (for example, ramp angle, initial height, or stiffness) if you want to study how changing these parameters affects the model’s behavior.
+
+![Figure-32](images/fig32_connections.png)
+
+*Figure-32. The Adams View: Define Connections, Forces, Loads, and Design Variables*
+
+**Step 4: Run the Simulation and View Results**
+
+After the connections and loads are defined, you can simulate the motion and see how the model behaves.
+
+- Set the simulation type to a standard dynamic run and choose a suitable end time and number of steps so the motion is captured smoothly.
+- Click the run/simulation button to calculate the motion, then play the animation in the graphics window to visually check that everything behaves as expected.
+- Use plots or measures (for example, displacement, velocity, acceleration, or contact force) to extract key numerical results and, if necessary, adjust the model and rerun the simulation.
+
+![Figure-33](images/fig33_run_results.png)
+
+*Figure-33. The Adams View: Run the Simulation and View Results*
+
+## Ch. 8 Future Scope
+
+Now that the fundamentals are firmly established, we’ve successfully modeled the Free Falling Ball, tackled the Projectile Motion (launched at 60° with an initial velocity of 5 m/s), and explored the dynamics of the Inclined Friction Plane in both theoretical and simulated scenarios. It’s time to raise the bar and confront more complex engineering challenges.
+
+Looking ahead, we are eager to apply the understanding and techniques developed in these initial explorations to scenarios that have tangible relevance and impact in practical engineering contexts. Here’s what lies on the roadmap:
+
+1. **Robotic Arm Design:** We’ll delve deeply into Simscape’s capabilities for integrating control systems, focusing on accurately modeling multi-joint actuation, and striving for a high level of precision in movement and positioning. This will involve not only simulating mechanical motion but also examining how control algorithms interact with physical constraints and joint dynamics to achieve real-world performance targets.
+2. **3D Crane with a Rotating Boom:** Adams View will serve as the primary tool here. Our approach will involve dissecting the crane’s kinematic chains, systematically analyzing the distribution of reaction forces throughout the structure, and evaluating the ways in which these heavy-duty mechanisms respond and adapt to variable loads during operation. Special attention will be paid to understanding stress points and potential failure modes under realistic working conditions.
+
+At this stage, the work transcends being merely academic exercises. The challenges tackled by these models will push the boundaries of what “usability” and “efficiency” mean when translated from idealized theory into the unpredictable, hands-on environment of real engineering practice. The upcoming projects will demand a balance of robust theoretical analysis and practical problem-solving, offering a true test of how well simulation tools and modeling strategies perform in the face of genuine complexity and operational demands.
+
+## Ch. 9 References
+
+- MATLAB (https://fr.mathworks.com/help/?s_tid=user_nav_help)
+- Adams View (https://hexagon.com/products/product-groups/computer-aided-engineering-software/adams)
+- Book_Adams-Tutorial book-3rd Edition
+- https://webthesis.biblio.polito.it/17488/1/tesi.pdf
+- https://www.scipedia.com/public/Chavez-Olivares_et_al_2022a
+- https://pure.tue.nl/ws/files/4339937/614916.pdf
+- https://www.techscience.com/rimni/v38n2/58114
+- https://www.youtube.com/watch?v=WNrkxvQBQGU&list=PLOqtYFfjnAneqdgYByjpd51YTBvYfsYCR
