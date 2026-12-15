@@ -245,7 +245,7 @@ Based on Figure-14, we set up a dynamic experiment to find the exact slipping po
 
 **Visual Observation :** As the simulation played, the block remained "stuck" to the surface as it tilted. Precisely when the inclination passed 17° the block broke static equilibrium and began sliding on the base plate.
 
-1. **At 17° :** In Figure-13, the graphs below are the results of Velocity vs Time at 17° from MATLAB Simscape Multibody and MSC Adams View.
+1. **At 17° :** In Figure-15, the graphs below are the results of Velocity vs Time at 17° from MATLAB Simscape Multibody and MSC Adams View.
 
 <p align="center">
   <img src="images/ex3_17deg_simscape.png" width="49%" alt="Figure-15, MATLAB">
@@ -260,7 +260,7 @@ Figure-16, the graph below overlays the results from MATLAB Simscape Multibody a
 
 *Figure-16. Trajectory Comparison (MATLAB vs. Adams View)*
 
-2. **At 20° :** In Figure-15, the graphs below are the results of Velocity vs Time in 20° from MATLAB Simscape Multibody and MSC Adams View
+2. **At 20° :** In Figure-17, the graphs below are the results of Velocity vs Time in 20° from MATLAB Simscape Multibody and MSC Adams View
 
 ![Figure-17](images/ex3_20deg_plots.png)
 
@@ -325,7 +325,7 @@ In Figure- 20, the graph below overlays the results from MATLAB Simscape Multibo
 - The learning curve can be steep for students unfamiliar with CAE workflows and solver settings.
 - Less convenient for integrated multi‑domain or mechatronic models (mechanics + electronics + control).
 
-### Trade of Matrix
+### Trade-off Matrix
 
 Major necessity for a multibody dynamics software has been categorized and evaluated based on project usage experience with justifications.
 
